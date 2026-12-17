@@ -10,6 +10,20 @@ needs a minor one.
 List each change under Added, Changed, Removed or Adopted (a proposed rule that
 the owner has accepted), and name the rule id.
 
+## Unreleased
+
+### Adopted
+
+- `nav-route-enum`: take every route path and name from the `Routes` enum.
+- `nav-id-in-path`: put the id in the path.
+- `name-files-folders`: name a file for its class, and use the same folder
+  names in every feature. With `name-layer-suffix`, this settles `…Page` in
+  `view/`, never `…Screen` in `views/`.
+
+### Changed
+
+- README: a section on flutter_template, the reference app.
+
 ## 0.1.0 - 2026-12-17
 
 The first version.
