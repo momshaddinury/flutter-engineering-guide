@@ -2,7 +2,7 @@ name: flutter_guardian
 description: >-
   Lints that check the rules of the Flutter Engineering Guide, as a native
   Dart analyzer plugin.
-version: 0.3.0
+version: 0.4.0
 publish_to: none
 
 # WHY: a native analyzer plugin runs inside the analysis server, which

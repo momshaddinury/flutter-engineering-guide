@@ -2,54 +2,37 @@
 
 Projects cite rules by id, so the version number says what may happen to an id.
 
-Until 1.0, a new minor version (0.1 to 0.2) may remove a rule or change what it
-asks. A patch version (0.1.0 to 0.1.1) only fixes words, samples or tools. From
-1.0 on, removing a rule or reversing it needs a new major version, and a new rule
-needs a minor one.
+Until 1.0, a new minor version (0.1 to 0.2) may remove a rule or change what it asks. A patch version (0.1.0 to 0.1.1) only fixes words, samples or tools. From 1.0 on, removing a rule or reversing it needs a new major version, and a new rule needs a minor one.
 
-List each change under Added, Changed, Removed or Adopted (a proposed rule that
-the owner has accepted), and name the rule id.
+List each change under Added, Changed, Removed or Adopted (a proposed rule that the owner has accepted), and name the rule id.
 
-## Unreleased
+## 0.4.0 - 2026-12-17
 
 ### Added
 
-- `flutter_guardian`, the lints that check these rules, now lives in this repo at
-  `packages/flutter_guardian` and has the guide's version. A project loads it by
-  git ref and path. One list says which lint checks which rule, and a test fails
-  when the list and the `Checked by` lines disagree.
+- `flutter_guardian`, the lints that check these rules, now lives in this repo at `packages/flutter_guardian` and has the guide's version. A project loads it by git ref and path. One list says which lint checks which rule, and a test fails when the list and the `Checked by` lines disagree.
 - Each lint's message ends with a link to its rule.
-- `ui-name-before-tree` (proposed): name a value before the widget tree when it
-  takes more than one step to work out.
+- `ui-name-before-tree` (proposed): name a value before the widget tree when it takes more than one step to work out.
 
 ### Changed
 
-- `nav-route-enum`: the lint now also flags a literal path given to `go`, `push`,
-  `replace` and `pushReplacement`, so the rule's own bad sample fails.
-- `Checked by` now says `(partly)` when a lint catches only some breaks, on
-  `arch-layers`, `arch-domain-owns-contract`, `layer-service-types-stay`,
-  `name-layer-suffix`, `arch-wrap-packages` and `ui-tokens`.
+- `nav-route-enum`: the lint now also flags a literal path given to `go`, `push`, `replace` and `pushReplacement`, so the rule's own bad sample fails.
+- `Checked by` now says `(partly)` when a lint catches only some breaks, on `arch-layers`, `arch-domain-owns-contract`, `layer-service-types-stay`, `name-layer-suffix`, `arch-wrap-packages` and `ui-tokens`.
 - `name-layer-suffix` names all three lints that check it.
-- The page and the script for lessons say "press Create", as GitHub's button
-  does.
+- The page and the script for lessons say "press Create", as GitHub's button does.
 
 ## 0.3.0 - 2026-12-17
 
 ### Added
 
-- A page on how to contribute a lesson from a project, with an issue form and a
-  script that stops names and data from the project. The skill and the short rules
-  tell an agent to note lessons and to offer to share one at most once a week.
-- Files to install the guide as a Claude Code plugin, a Gemini CLI extension and a
-  GitHub Copilot plugin.
+- A page on how to contribute a lesson from a project, with an issue form and a script that stops names and data from the project. The skill and the short rules tell an agent to note lessons and to offer to share one at most once a week.
+- Files to install the guide as a Claude Code plugin, a Gemini CLI extension and a GitHub Copilot plugin.
 
 ### Adopted
 
 - `nav-route-enum`: take every route path and name from the `Routes` enum.
 - `nav-id-in-path`: put the id in the path.
-- `name-files-folders`: name a file for its class, and use the same folder
-  names in every feature. With `name-layer-suffix`, this settles `…Page` in
-  `view/`, never `…Screen` in `views/`.
+- `name-files-folders`: name a file for its class, and use the same folder names in every feature. With `name-layer-suffix`, this settles `…Page` in `view/`, never `…Screen` in `views/`.
 
 ### Changed
 
@@ -59,16 +42,11 @@ the owner has accepted), and name the rule id.
 
 ### Added
 
-- A testing page, with seven facts and the rules that follow from them:
-  `test-fail-first`, `test-seams`, `test-thin-services`, `test-fakes`,
-  `test-cheapest`, `test-provider-states`, `test-repository`,
-  `test-widget-logic`, `test-service-recorded`, `test-few-journeys` and
-  `test-coverage`. It ends with its sources.
+- A testing page, with seven facts and the rules that follow from them: `test-fail-first`, `test-seams`, `test-thin-services`, `test-fakes`, `test-cheapest`, `test-provider-states`, `test-repository`, `test-widget-logic`, `test-service-recorded`, `test-few-journeys` and `test-coverage`. It ends with its sources.
 
 ### Changed
 
-- `test-can-fail` and `test-with-the-change` moved from the workflow page to the
-  testing page. Their ids are the same.
+- `test-can-fail` and `test-with-the-change` moved from the workflow page to the testing page. Their ids are the same.
 - The sample of `test-can-fail` uses a fake, not a mock.
 
 ### Adopted
@@ -80,6 +58,5 @@ the owner has accepted), and name the rule id.
 The first version.
 
 - 101 rules on 28 pages: 57 adopted and 44 proposed.
-- The guide as an agent skill, the short rules as a drop-in `AGENTS.md`, and
-  `install.sh` to add both to a project.
+- The guide as an agent skill, the short rules as a drop-in `AGENTS.md`, and `install.sh` to add both to a project.
 - The site, built from the same Markdown.

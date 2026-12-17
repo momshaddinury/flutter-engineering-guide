@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flutter-engineering-guide",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Rules for building Flutter apps with Riverpod, go_router and layered clean architecture. Each rule has an id and a reason, and nearly all have good and bad samples.",
   "author": {
     "name": "Momshad Dinury",

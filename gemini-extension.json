@@ -1,5 +1,5 @@
 {
   "name": "flutter-engineering-guide",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Rules for building Flutter apps with Riverpod, go_router and layered clean architecture."
 }

@@ -77,3 +77,5 @@ For the owner:
    `packages/flutter_guardian/README.md` and in the `flow-lint-over-prose` sample.
 2. Push to `main`, and wait for the checks to pass.
 3. Tag that commit and publish a release, with the changelog entry as its notes.
+   Write each paragraph and bullet in the changelog on one line, because GitHub
+   release notes keep line breaks.
