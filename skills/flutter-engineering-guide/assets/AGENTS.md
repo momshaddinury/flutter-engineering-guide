@@ -210,7 +210,8 @@ If no row fits, write the code twice and wait for the third case.
 - One optional parameter with a default is fine. At the second flag that changes
   the look, use named constructors or an enum. [comp-name-the-looks]
 - Mark leaves `final`, closed families `sealed`, contracts `abstract interface`.
-  Leave a class open only if a test must mock it. [comp-class-modifiers]
+  Leave a class open only if a test must replace it and it has no interface.
+  [comp-class-modifiers]
 - Split a repository when its methods do not share data, not when it is long.
   Do not add an interface for each caller. [comp-split-by-data]
 
@@ -337,14 +338,39 @@ describe it, split it first.
 - Move a widget to `presentation/core` when a second feature needs it.
   [ui-share-on-second-use]
 
-## Style, tests and PRs
+## Tests
+
+- Write the failing test first. For a bug, reproduce it in a test before you fix
+  it. If you cannot, say so in the PR. [test-fail-first]
+- Each test must be able to fail. Break the code once to check.
+  [test-can-fail]
+- Change the tests in the same PR as each use case, notifier or mapper you
+  change. [test-with-the-change]
+- Test what the code promises, not which methods it calls. Use a hand-written
+  fake that keeps state, not a mock with `verify`. [test-fakes]
+- Pass in the clock, new ids and random numbers. Never call `DateTime.now()` in a
+  rule. [test-seams]
+- Keep logic out of services. [test-thin-services]
+- Use the cheapest test that can catch the bug: [test-cheapest]
+
+| You changed | Test |
+|---|---|
+| Entity, mapper | Unit, with no fakes |
+| Use case | Unit, with fake repositories |
+| Provider, notifier | Loading, data and error, with a fake repository under the real use case. Set `retry: (_, _) => null` to test a failure. [test-provider-states] |
+| Repository | Mapping and failures, with a fake service [test-repository] |
+| Widget | Only if it has logic of its own [test-widget-logic] |
+| Service | On recorded responses with no personal data, or not at all [test-service-recorded] |
+| Critical journey | End to end, only a handful [test-few-journeys] |
+
+- Do not add a test to raise a coverage number. [test-coverage]
+
+## Style and PRs
 
 - Comment only on what the code cannot say: `// WHY: ...`. No history.
   [style-comment-why]
 - Use relative imports inside `src`. [style-relative-imports]
 - Delete code your change leaves unused. [style-delete-unused]
-- Change tests with each use case, notifier or mapper you change. Each test must
-  be able to fail. [test-can-fail]
 - One purpose per commit and PR. [flow-small-prs]
 - Do not commit `*.g.dart` or `*.freezed.dart`. [flow-generated-out-of-git]
 - Never log or commit tokens, keys or push tokens.

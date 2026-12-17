@@ -1,6 +1,6 @@
 # Flutter Engineering Guide
 
-101 rules for building Flutter apps with Riverpod, go_router and layered clean
+112 rules for building Flutter apps with Riverpod, go_router and layered clean
 architecture. Each rule has an id, a reason, and nearly all have good and bad
 samples. People and coding agents read the same text.
 
@@ -45,11 +45,11 @@ The commands above install the latest rules. To stay on one version until you
 choose to move, name its tag:
 
 ```sh
-npx skills add momshaddinury/flutter-engineering-guide@v0.1.0
+npx skills add momshaddinury/flutter-engineering-guide@v0.2.0
 ```
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/v0.1.0/install.sh | bash -s -- . v0.1.0
+curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/v0.2.0/install.sh | bash -s -- . v0.2.0
 ```
 
 [CHANGELOG.md](CHANGELOG.md) lists what each version changed.
@@ -72,7 +72,8 @@ for the reasons, or go to the page you need:
 | [Widgets](skills/flutter-engineering-guide/references/ui.md) | Screens and the design system |
 | [Naming](skills/flutter-engineering-guide/references/naming.md) | Suffixes, verbs, and Figma names to refuse |
 | [Style](skills/flutter-engineering-guide/references/style.md) | Comments and imports |
-| [Workflow](skills/flutter-engineering-guide/references/workflow.md) | Tests, commits and lints |
+| [Testing](skills/flutter-engineering-guide/references/testing.md) | Which test to write, and what makes one worth keeping |
+| [Workflow](skills/flutter-engineering-guide/references/workflow.md) | Commits, lints and generated files |
 
 The site has the same text with search. To build it, you need Dart:
 

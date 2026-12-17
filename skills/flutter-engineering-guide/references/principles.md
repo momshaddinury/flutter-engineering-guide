@@ -46,6 +46,7 @@ What follows from it:
 - [DO keep models and entities as separate classes, with a mapper between.](data.md#data-separate-models)
 - [PREFER passing a class its parts over extending one.](composition.md#comp-pass-parts)
 - [DO split a repository by the data it owns, not by its size.](composition.md#comp-split-by-data)
+- [DO keep logic out of services.](testing.md#test-thin-services)
 - [PREFER a slot over a flag when the content differs.](composition.md#comp-slots)
 - [PREFER design system widgets that know nothing of Riverpod.](ui.md#ui-plain-design-system)
 
@@ -90,7 +91,7 @@ What follows from it:
 - [DO give each look a name, not a set of flags.](composition.md#comp-name-the-looks)
 - [DO take every route path and name from the `Routes` enum.](navigation.md#nav-route-enum)
 - [DO turn a rule into a lint once a machine can check it.](workflow.md#flow-lint-over-prose)
-- [DO write tests that fail when the code breaks.](workflow.md#test-can-fail)
+- [DO write tests that fail when the code breaks.](testing.md#test-can-fail)
 
 <a id="principle-lifetime"></a>
 ## 5. Let a thing live as long as its owner, and no longer

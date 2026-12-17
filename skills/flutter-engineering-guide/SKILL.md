@@ -6,7 +6,7 @@ license: MIT
 
 # Flutter Engineering Guide
 
-101 rules, each with an id, a reason, and good and bad samples.
+112 rules, each with an id, a reason, and good and bad samples.
 
 ## How to use it
 
@@ -38,7 +38,8 @@ grep -rn -A 40 'id="arch-one-path"' references/
 | Naming anything, or working from a Figma file | [naming.md](references/naming.md) |
 | Reaching for a base class, a mixin, a flag or a generic | [composition.md](references/composition.md) |
 | Writing comments or imports | [style.md](references/style.md) |
-| Writing tests, commits or a pull request | [workflow.md](references/workflow.md) |
+| Writing or changing a test, or fixing a bug | [testing.md](references/testing.md) |
+| Writing commits or a pull request | [workflow.md](references/workflow.md) |
 | Facing a case that no rule covers | [principles.md](references/principles.md) |
 
 `principles.md` links to a page for each principle, such as separation of
