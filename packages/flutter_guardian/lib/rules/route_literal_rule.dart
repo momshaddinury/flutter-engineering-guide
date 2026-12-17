@@ -73,6 +73,19 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
+  /// Whether [literal] begins with `/`, reading the text before the
+  /// first `$` of an interpolated string — `'/orders/$id'` is a path,
+  /// `'$id'` is not known to be one.
+  bool _startsWithSlash(StringLiteral literal) {
+    if (literal is StringInterpolation) {
+      final first = literal.elements.first;
+
+      return first is InterpolationString && first.value.startsWith('/');
+    }
+
+    return literal.stringValue?.startsWith('/') ?? false;
+  }
+
   @override
   void visitMethodInvocation(MethodInvocation node) {
     final method = node.methodName.name;
@@ -86,7 +99,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (first is NamedArgument) return;
     final literal = first.argumentExpression;
     if (literal is! StringLiteral) return;
-    if (location && !(literal.stringValue ?? '/').startsWith('/')) return;
+    if (location && !_startsWithSlash(literal)) return;
 
     rule.reportAtNode(first);
   }

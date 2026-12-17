@@ -78,4 +78,21 @@ void main() {
     source:
         "class Stack {\n  void push(String v) {}\n}\n\nvoid f(Stack s) {\n  s.push('value');\n}\n",
   );
+
+  ruleTest(
+    'flags an interpolated path handed to push',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/orders/view/orders_page.dart',
+    source:
+        "$_context\nvoid f(BuildContext context, int id) {\n  context.push('/orders/\$id');\n}\n",
+    flags: ["'/orders/\$id'"],
+  );
+
+  ruleTest(
+    'accepts an interpolated string that does not start with a slash',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/orders/view/orders_page.dart',
+    source:
+        "class Stack {\n  void push(String v) {}\n}\n\nvoid f(Stack s, int id) {\n  s.push('\$id');\n}\n",
+  );
 }
