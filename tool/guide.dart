@@ -201,7 +201,27 @@ List<String> check(List<Page> pages) {
     problems.add('$skill/SKILL.md: the guide has ${headings.length} rules');
   }
 
+  _checkVersions(problems);
+
   return problems;
+}
+
+/// Each marketplace reads its own file, and they must name one version.
+void _checkVersions(List<String> problems) {
+  final released = RegExp(
+    r'^## (\d+\.\d+\.\d+) - ',
+    multiLine: true,
+  ).firstMatch(File('CHANGELOG.md').readAsStringSync())![1];
+
+  for (final path in [
+    'plugin.json',
+    '.claude-plugin/plugin.json',
+    'gemini-extension.json',
+  ]) {
+    if (!File(path).readAsStringSync().contains('"version": "$released"')) {
+      problems.add('$path: the last version in CHANGELOG.md is $released');
+    }
+  }
 }
 
 void _checkLinks(

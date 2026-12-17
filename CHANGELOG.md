@@ -10,13 +10,15 @@ needs a minor one.
 List each change under Added, Changed, Removed or Adopted (a proposed rule that
 the owner has accepted), and name the rule id.
 
-## Unreleased
+## 0.3.0 - 2026-12-17
 
 ### Added
 
 - A page on how to contribute a lesson from a project, with an issue form and a
   script that stops names and data from the project. The skill and the short rules
   tell an agent to note lessons and to offer to share one at most once a week.
+- Files to install the guide as a Claude Code plugin, a Gemini CLI extension and a
+  GitHub Copilot plugin.
 
 ### Adopted
 

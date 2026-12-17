@@ -62,6 +62,8 @@ For the owner, and an agent that helps the owner:
 
 For the owner:
 
-1. In `CHANGELOG.md`, rename `Unreleased` to the new version and date.
+1. In `CHANGELOG.md`, rename `Unreleased` to the new version and date. Set the
+   same version in `plugin.json`, `.claude-plugin/plugin.json` and
+   `gemini-extension.json`, and in the pinned commands in `README.md`.
 2. Push to `main`, and wait for the checks to pass.
 3. Tag that commit and publish a release, with the changelog entry as its notes.
