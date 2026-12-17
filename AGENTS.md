@@ -1,0 +1,56 @@
+# Working on this repo
+
+This repo holds the guide itself. These notes are for editing it. The rules to
+drop into a Flutter project are in
+[skills/flutter-engineering-guide/assets/AGENTS.md](skills/flutter-engineering-guide/assets/AGENTS.md).
+
+## Where things live
+
+- `skills/flutter-engineering-guide/references/`: the guide, one file per page.
+  This is the only copy. The site is built from it.
+- `skills/flutter-engineering-guide/assets/AGENTS.md`: the short form. When a
+  rule changes, change it here too.
+- `site/`: the overview page, the style and the script of the site.
+- `tool/guide.dart`: checks the guide and builds the site.
+
+## Format of a rule
+
+````markdown
+<a id="arch-one-path"></a>
+### DO send every request along one path.
+
+Status: adopted · Checked by: `review`
+
+The reason, in a few sentences.
+
+**Good**
+
+```dart
+```
+
+**Bad**
+
+```dart
+```
+
+**Exceptions:** when the rule does not apply.
+
+**Trade-off:** what the rule costs, if that is worth saying.
+````
+
+- Start the heading with DO, DON'T, PREFER, AVOID or CONSIDER, and end it with a
+  full stop.
+- Never change or reuse an id. Projects cite it.
+- A new rule starts as `proposed`. Only the owner makes it `adopted`.
+- Draw samples from a made-up shop app, or link to flutter_template. Never use
+  code, names or links from a private project.
+- Write in plain, short sentences.
+
+## Before you finish
+
+```sh
+dart run tool/guide.dart
+```
+
+It must report no problems. Then open `build/site/index.html` and look at the
+page you changed.

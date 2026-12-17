@@ -1,0 +1,71 @@
+# Flutter Engineering Guide
+
+101 rules for building Flutter apps with Riverpod, go_router and layered clean
+architecture. Each rule has an id, a reason, and nearly all have good and bad
+samples. People and coding agents read the same text.
+
+## Add it to your project
+
+**As a skill.** An agent then opens the page it needs, when it needs it. This
+works in Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and
+[others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+```sh
+npx skills add momshaddinury/flutter-engineering-guide
+```
+
+**As a skill, with the short rules in `AGENTS.md`.** An agent reads `AGENTS.md`
+at the start of every session, so it knows the rules before it looks anything up.
+Clone this repo, then run the script from the root of your project:
+
+```sh
+path/to/flutter-engineering-guide/install.sh
+```
+
+Run it again to update. It writes between two marker lines in `AGENTS.md` and
+leaves the rest of the file alone.
+
+**By hand.** Copy
+[AGENTS.md](skills/flutter-engineering-guide/assets/AGENTS.md) to the root of
+your project. Claude Code reads it when the project has no `CLAUDE.md`. If it has
+one, add the line `@AGENTS.md` to it.
+
+## Read it
+
+Start with [first principles](skills/flutter-engineering-guide/references/principles.md)
+for the reasons, or go to the page you need:
+
+| Page | What it covers |
+|---|---|
+| [For agents](skills/flutter-engineering-guide/references/agents.md) | When to follow a rule, and when to stop and ask |
+| [Architecture](skills/flutter-engineering-guide/references/architecture.md) | Where code lives, and which way it may call |
+| [Layers](skills/flutter-engineering-guide/references/layers.md) | Who may call whom, and what may cross each border |
+| [Composition](skills/flutter-engineering-guide/references/composition.md) | Inheritance, mixins, slots and class modifiers |
+| [State](skills/flutter-engineering-guide/references/state.md) | Riverpod providers, lifetimes and notifiers |
+| [Errors](skills/flutter-engineering-guide/references/errors.md) | `Result`, refusals, and bugs |
+| [Data](skills/flutter-engineering-guide/references/data.md) | Entities, models and mappers |
+| [Navigation](skills/flutter-engineering-guide/references/navigation.md) | Routes, sign-in and start-up |
+| [Widgets](skills/flutter-engineering-guide/references/ui.md) | Screens and the design system |
+| [Naming](skills/flutter-engineering-guide/references/naming.md) | Suffixes, verbs, and Figma names to refuse |
+| [Style](skills/flutter-engineering-guide/references/style.md) | Comments and imports |
+| [Workflow](skills/flutter-engineering-guide/references/workflow.md) | Tests, commits and lints |
+
+The site has the same text with search. To build it, you need Dart:
+
+```sh
+dart run tool/guide.dart
+```
+
+Then open `build/site/index.html`. The build also writes `llms.txt` and
+`llms-full.txt`, for agents that read the site.
+
+## Change it
+
+Edit the Markdown in `skills/flutter-engineering-guide/references/`. There is no
+second copy. [AGENTS.md](AGENTS.md) has the format of a rule. The command above
+also checks the guide: it fails on a broken link, a repeated id, or an id in the
+short rules that the guide does not have.
+
+The rules go with
+[flutter_template](https://github.com/momshaddinury/flutter_template), which
+shows many of them in real code and has the lints that check some of them.

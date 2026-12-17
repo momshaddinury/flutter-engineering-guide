@@ -1,0 +1,61 @@
+---
+name: flutter-engineering-guide
+description: Architecture and code rules for Flutter apps that use Riverpod, go_router and layered clean architecture. Use when writing, reviewing or refactoring Dart code in such an app, when adding a feature, use case, repository, service, entity, model, mapper, provider, route or widget, when naming something, when deciding where code belongs or how two screens share data, or when a comment or AGENTS.md cites a rule id such as arch-one-path.
+license: MIT
+---
+
+# Flutter Engineering Guide
+
+101 rules, each with an id, a reason, and good and bad samples.
+
+## How to use it
+
+1. Read [references/agents.md](references/agents.md) once per task. It says when
+   to follow a rule and when to stop and ask.
+2. If the project has its own `AGENTS.md`, `CLAUDE.md` or `CONTEXT.md`, read
+   that too. Where it differs from this guide, the project wins.
+3. Open only the pages your task needs, from the table below.
+4. Cite the rule id when you follow a rule that a reader may question, and in
+   each review comment.
+
+To find a rule by its id, search for the id in `references/`:
+
+```sh
+grep -rn -A 40 'id="arch-one-path"' references/
+```
+
+## Which page to open
+
+| You are | Read |
+|---|---|
+| Deciding where code goes, or adding a use case | [architecture.md](references/architecture.md) |
+| Calling one class from another, returning data from a provider, or sharing data between screens | [layers.md](references/layers.md) |
+| Adding an entity, a model or a mapper | [data.md](references/data.md) |
+| Writing a provider or a notifier | [state.md](references/state.md) |
+| Handling a failure or a refusal | [errors.md](references/errors.md) |
+| Building a widget, or using colours, sizes and text styles | [ui.md](references/ui.md) |
+| Adding a route, or changing sign-in or start-up | [navigation.md](references/navigation.md) |
+| Naming anything, or working from a Figma file | [naming.md](references/naming.md) |
+| Reaching for a base class, a mixin, a flag or a generic | [composition.md](references/composition.md) |
+| Writing comments or imports | [style.md](references/style.md) |
+| Writing tests, commits or a pull request | [workflow.md](references/workflow.md) |
+| Facing a case that no rule covers | [principles.md](references/principles.md) |
+
+`principles.md` links to a page for each principle, such as separation of
+concerns and information hiding. Open those only to explain or weigh a choice.
+
+## What a status means
+
+- **adopted**: follow it.
+- **proposed**: follow it for small choices. Ask first if it changes the design.
+
+`Checked by` names the lint that catches a break. Those lints are in
+[flutter_guardian](https://github.com/momshaddinury/flutter_template/tree/template/layered-clean-architecture/packages/flutter_guardian).
+`review` means that no lint does, so check it yourself.
+
+## Setting up a project
+
+When the user asks to add these rules to a project, use
+[assets/AGENTS.md](assets/AGENTS.md), the short form of the guide. If the project
+has no `AGENTS.md`, copy it to the root. If it has one, show the user what you
+would add and keep their text.

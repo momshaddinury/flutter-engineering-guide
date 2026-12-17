@@ -1,0 +1,9 @@
+name: flutter_engineering_guide
+description: Builds and checks the Flutter Engineering Guide site.
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  markdown: ^7.4.0
