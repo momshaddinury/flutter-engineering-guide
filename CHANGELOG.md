@@ -10,7 +10,7 @@ needs a minor one.
 List each change under Added, Changed, Removed or Adopted (a proposed rule that
 the owner has accepted), and name the rule id.
 
-## Unreleased
+## 0.2.0 - 2026-12-17
 
 ### Added
 
