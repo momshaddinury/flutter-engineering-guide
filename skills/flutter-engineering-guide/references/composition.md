@@ -46,7 +46,7 @@ The limits apply outside the file that declares the class (Dart calls it the lib
 | `abstract interface` | Implement it | Contracts with no code |
 | `abstract base` | Extend it, not implement it | The rare base class with code. Its children must be `base`, `final` or `sealed`. |
 | `abstract final` | Neither, and no one can create one | A home for constants |
-| none | Do anything | Widgets, and classes a test still has to mock |
+| none | Do anything | Widgets, and classes a test must replace that have no interface |
 
 <a id="comp-pass-parts"></a>
 ### PREFER passing a class its parts over extending one.
@@ -335,7 +335,7 @@ class PaymentRefused extends PaymentOutcome {}
 // A switch over PaymentOutcome cannot be checked for missing cases.
 ```
 
-**Trade-off:** A test in another file cannot mock a `final` class. Fake the repository and run the real use case; the test then covers the rule too.
+**Trade-off:** A test in another file cannot fake a `final` class. Fake the repository and run the real use case; the test then covers the rule too.
 
 <a id="comp-split-by-data"></a>
 ### DO split a repository by the data it owns, not by its size.

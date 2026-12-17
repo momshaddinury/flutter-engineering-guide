@@ -62,4 +62,4 @@ String message(Result result) {
 <a id="modifiers-limit"></a>
 ## Where it stops
 
-Do not seal a family that other files must add to, such as menu entries. And a `final` class cannot be mocked in a test, so fake the repository beneath it.
+Do not seal a family that other files must add to, such as menu entries. And a `final` class cannot be faked in a test, so fake the repository beneath it.

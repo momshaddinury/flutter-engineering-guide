@@ -44,6 +44,7 @@ const groups = {
     'ui',
     'naming',
     'style',
+    'testing',
     'workflow',
   ],
 };

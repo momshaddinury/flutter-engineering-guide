@@ -10,6 +10,26 @@ needs a minor one.
 List each change under Added, Changed, Removed or Adopted (a proposed rule that
 the owner has accepted), and name the rule id.
 
+## Unreleased
+
+### Added
+
+- A testing page, with seven facts and the rules that follow from them:
+  `test-fail-first`, `test-seams`, `test-thin-services`, `test-fakes`,
+  `test-cheapest`, `test-provider-states`, `test-repository`,
+  `test-widget-logic`, `test-service-recorded`, `test-few-journeys` and
+  `test-coverage`.
+
+### Changed
+
+- `test-can-fail` and `test-with-the-change` moved from the workflow page to the
+  testing page. Their ids are the same.
+- The sample of `test-can-fail` uses a fake, not a mock.
+
+### Adopted
+
+- `test-with-the-change`
+
 ## 0.1.0 - 2026-12-17
 
 The first version.
