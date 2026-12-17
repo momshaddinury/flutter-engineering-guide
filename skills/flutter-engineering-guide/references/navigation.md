@@ -31,7 +31,7 @@ context.goNamed(Routes.login.name);
 <a id="nav-id-in-path"></a>
 ### DO put the id in the path.
 
-Status: proposed · Checked by: `review`
+Status: adopted · Checked by: `review`
 
 A link, a notification or a restart can bring only a string. An object in `extra` is missing in all three cases, and the page crashes. With an id, the page can load what it needs.
 
@@ -53,7 +53,7 @@ builder: (_, state) => OrderPage(order: state.extra as OrderEntity)
 <a id="nav-route-enum"></a>
 ### DO take every route path and name from the `Routes` enum.
 
-Status: proposed · Checked by: `flutter_guardian/hardcoded_route`
+Status: adopted · Checked by: `flutter_guardian/hardcoded_route`
 
 A route typed by hand fails only when someone taps it. An enum member fails when you compile.
 

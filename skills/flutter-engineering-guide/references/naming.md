@@ -334,7 +334,7 @@ AppButton, MyShopInputField, MSCard
 <a id="name-files-folders"></a>
 ### DO name a file for its class, and use the same folder names in every feature.
 
-Status: proposed · Checked by: `review`
+Status: adopted · Checked by: `review`
 
 You should be able to guess the path from the class name. An agent does just that. When one feature uses `view` and the next uses `views`, both you and the agent will add to the wrong one.
 

@@ -4,6 +4,15 @@
 architecture. Each rule has an id, a reason, and nearly all have good and bad
 samples. People and coding agents read the same text.
 
+## See the rules in code
+
+[flutter_template](https://github.com/momshaddinury/flutter_template) is the
+reference app for this guide. It follows these rules, and its lints
+([flutter_guardian](https://github.com/momshaddinury/flutter_template/tree/template/layered-clean-architecture/packages/flutter_guardian))
+check the ones a machine can check. Many rules end with a **See it in
+flutter_template** link to the code that shows them. Start a new app from the
+template to get the code, the lints and these rules together.
+
 ## Add it to your project
 
 **As a skill.** An agent then opens the page it needs, when it needs it. This
@@ -85,6 +94,5 @@ second copy. [AGENTS.md](AGENTS.md) has the format of a rule. The command above
 also checks the guide: it fails on a broken link, a repeated id, or an id in the
 short rules that the guide does not have.
 
-The rules go with
-[flutter_template](https://github.com/momshaddinury/flutter_template), which
-shows many of them in real code and has the lints that check some of them.
+A rule that changes the template's code lands here first. Then a pull request
+in flutter_template brings the code in line and moves its pinned version.
