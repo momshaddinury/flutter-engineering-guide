@@ -7,7 +7,7 @@ What a test is worth, and which one to write. The rules follow from seven facts,
 
 1. **A test is worth something only if it can fail.** One that stays green when the code is wrong tells you nothing.
 2. **Tests can show that a bug is there. They can never show that none is left.** [Dijkstra said so in 1972](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html). So choose the cases most likely to be wrong, and do not read green as proof.
-3. **A bug costs more the later you find it.** At your desk, you still have the code in your head. After a release, someone must report it, someone must find it, and users wait for the next version.
+3. **A bug costs more once users have it.** At your desk, you still have the code in your head. After a release, someone must report it, someone must find it, and users wait for the next version.
 4. **To test code, you must control what goes in and see what comes out.** The clock, the network, random numbers and the device are inputs too. If a test cannot replace them, it cannot control them.
 5. **Tests are code, and you pay to keep them.** A test tied to how the code works breaks when you tidy up. A test tied to what the code promises breaks only when the promise does.
 6. **Slow tests do not get run.** A test nobody runs finds nothing.
@@ -375,3 +375,24 @@ The report shows no test for RequestReturnUseCase. It holds a rule, so test it.
 ```text
 CI fails below 80%.
 ```
+
+<a id="test-sources"></a>
+## Where these come from
+
+The rules are this guide's own choices. These are the works behind them.
+
+| Source | What it backs |
+|---|---|
+| Edsger Dijkstra, [The Humble Programmer](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html), 1972 | Fact 2 |
+| Michael Feathers, [Working Effectively with Legacy Code](https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055), 2004 | Fact 4. He calls a place where a test can swap the behaviour without editing the code a [seam](https://www.informit.com/articles/article.aspx?p=359417). See [test-seams](#test-seams). |
+| *Software Engineering at Google*, chapter [11](https://abseil.io/resources/swe-book/html/ch11.html) | Facts 3, 6 and 7, [test-cheapest](#test-cheapest) and [test-coverage](#test-coverage). It suggests about 80% unit tests, 15% integration and 5% end to end. |
+| The same book, chapter [12](https://abseil.io/resources/swe-book/html/ch12.html) | Fact 5. Test through the public API, and test behaviour, not methods. |
+| The same book, chapter [13](https://abseil.io/resources/swe-book/html/ch13.html) | [test-fakes](#test-fakes). The real thing first, then a fake, and checking calls last. |
+| Vladimir Khorikov, [Unit Testing Principles, Practices, and Patterns](https://www.manning.com/books/unit-testing), 2020 | Fact 5. Test what can be seen from outside. He would [keep mocks](https://enterprisecraftsmanship.com/posts/when-to-mock/) for outside systems that other apps can see too, such as a mail server. |
+| Martin Fowler, [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html), 2007 | [test-fakes](#test-fakes). Checking how things ended up, against checking which calls ran. |
+| Gerard Meszaros, [xUnit Test Patterns](https://www.informit.com/store/xunit-test-patterns-refactoring-test-code-9780131495050), 2007 | The words "fake" and "mock", as Fowler explains them. |
+| Kent Beck, [Test-Driven Development: By Example](https://www.informit.com/store/test-driven-development-by-example-9780321146533), 2002, and [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd), 2023 | [test-fail-first](#test-fail-first) |
+
+**Who disagrees about mocks.** Steve Freeman and Nat Pryce make the case for them in [Growing Object-Oriented Software, Guided by Tests](https://www.informit.com/store/growing-object-oriented-software-guided-by-tests-9780321503626). In their style, often called the London school, you start from the outside and mock the parts you have not written yet. Writing the mock shows you what each part should offer. A failing test also points at one class. That helps most when the shape of the code is still open. Here the layers have settled it: you know that a use case calls a repository before you write either. So a mock would teach little, and would tie the test to the calls.
+
+**Where the evidence is mixed.** Fact 3 is widely held, and Google's book says it too. But [a study of 171 projects](https://arxiv.org/abs/1609.04886) found no steady rise in the cost of a fix from one phase to the next. It looked mostly at work before delivery, and all the teams used one process. So this page says that a bug costs more once users have it, and gives no number.

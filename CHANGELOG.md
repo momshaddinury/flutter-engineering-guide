@@ -18,7 +18,7 @@ the owner has accepted), and name the rule id.
   `test-fail-first`, `test-seams`, `test-thin-services`, `test-fakes`,
   `test-cheapest`, `test-provider-states`, `test-repository`,
   `test-widget-logic`, `test-service-recorded`, `test-few-journeys` and
-  `test-coverage`.
+  `test-coverage`. It ends with its sources.
 
 ### Changed
 
