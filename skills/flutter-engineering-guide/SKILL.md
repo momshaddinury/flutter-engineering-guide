@@ -51,8 +51,10 @@ concerns and information hiding. Open those only to explain or weigh a choice.
 - **proposed**: follow it for small choices. Ask first if it changes the design.
 
 `Checked by` names the lint that catches a break. Those lints are in
-[flutter_guardian](https://github.com/momshaddinury/flutter_template/tree/template/layered-clean-architecture/packages/flutter_guardian).
-`review` means that no lint does, so check it yourself.
+[flutter_guardian](https://github.com/momshaddinury/flutter-engineering-guide/tree/main/packages/flutter_guardian),
+which ships from the guide's repository under the same version. `(partly)` after
+a lint means it catches some breaks and you must check for the rest. `review`
+means that no lint does, so check it yourself.
 
 ## Contribute what you learn
 

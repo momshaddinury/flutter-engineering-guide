@@ -7,9 +7,9 @@ samples. People and coding agents read the same text.
 ## See the rules in code
 
 [flutter_template](https://github.com/momshaddinury/flutter_template) is the
-reference app for this guide. It follows these rules, and its lints
-([flutter_guardian](https://github.com/momshaddinury/flutter_template/tree/template/layered-clean-architecture/packages/flutter_guardian))
-check the ones a machine can check. Many rules end with a **See it in
+reference app for this guide. It follows these rules, and the lints in this repo
+([flutter_guardian](packages/flutter_guardian)) check the ones a machine can
+check. Many rules end with a **See it in
 flutter_template** link to the code that shows them. Start a new app from the
 template to get the code, the lints and these rules together.
 

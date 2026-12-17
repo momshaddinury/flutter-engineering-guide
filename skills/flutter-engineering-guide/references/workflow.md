@@ -34,7 +34,10 @@ People forget, and reviewers get tired. A lint says the same thing every time, a
 # analysis_options.yaml
 plugins:
   flutter_guardian:
-    path: packages/flutter_guardian
+    git:
+      url: https://github.com/momshaddinury/flutter-engineering-guide.git
+      ref: v0.4.0 # the guide version this project follows
+      path: packages/flutter_guardian
 ```
 
 **Trade-off:** A lint that does not run is worse than none, because you think you are covered. Test each lint against a file that breaks it.

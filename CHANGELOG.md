@@ -14,11 +14,22 @@ the owner has accepted), and name the rule id.
 
 ### Added
 
+- `flutter_guardian`, the lints that check these rules, now lives in this repo at
+  `packages/flutter_guardian` and has the guide's version. A project loads it by
+  git ref and path. One list says which lint checks which rule, and a test fails
+  when the list and the `Checked by` lines disagree.
+- Each lint's message ends with a link to its rule.
 - `ui-name-before-tree` (proposed): name a value before the widget tree when it
   takes more than one step to work out.
 
 ### Changed
 
+- `nav-route-enum`: the lint now also flags a literal path given to `go`, `push`,
+  `replace` and `pushReplacement`, so the rule's own bad sample fails.
+- `Checked by` now says `(partly)` when a lint catches only some breaks, on
+  `arch-layers`, `arch-domain-owns-contract`, `layer-service-types-stay`,
+  `name-layer-suffix`, `arch-wrap-packages` and `ui-tokens`.
+- `name-layer-suffix` names all three lints that check it.
 - The page and the script for lessons say "press Create", as GitHub's button
   does.
 

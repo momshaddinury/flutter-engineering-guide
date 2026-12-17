@@ -24,7 +24,15 @@ If it holds up, the owner commits it in your name. You write no pull request.
    dart run tool/guide.dart
    ```
 
-5. Open `build/site/index.html` and look at the page you changed.
+5. If you changed a `Checked by` line or a lint, change the other one in the same
+   pull request. [The list of which lint checks which rule](packages/flutter_guardian/lib/src/guide_rules.dart)
+   must agree with the rule pages, and this test fails when it does not:
+
+   ```sh
+   cd packages/flutter_guardian && dart pub get --enforce-lockfile && dart test
+   ```
+
+6. Open `build/site/index.html` and look at the page you changed.
 
 ## What every rule needs
 
@@ -64,6 +72,8 @@ For the owner:
 
 1. In `CHANGELOG.md`, rename `Unreleased` to the new version and date. Set the
    same version in `plugin.json`, `.claude-plugin/plugin.json` and
-   `gemini-extension.json`, and in the pinned commands in `README.md`.
+   `gemini-extension.json`, `packages/flutter_guardian/pubspec.yaml`, and in the
+   pinned commands in `README.md`. Set the new tag as the `ref` in
+   `packages/flutter_guardian/README.md` and in the `flow-lint-over-prose` sample.
 2. Push to `main`, and wait for the checks to pass.
 3. Tag that commit and publish a release, with the changelog entry as its notes.

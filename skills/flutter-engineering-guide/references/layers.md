@@ -109,7 +109,7 @@ Flutter's own [architecture guide](https://docs.flutter.dev/app-architecture/gui
 <a id="layer-service-types-stay"></a>
 ### DON'T let a service's types leave the data layer.
 
-Status: adopted · Checked by: `flutter_guardian/invalid_layer_import`
+Status: adopted · Checked by: `flutter_guardian/invalid_layer_import` (partly)
 
 **A service type must never leave the data layer, and only a repository may use one.** A service speaks the language of its package or API. A repository turns that into entities. If a service type reaches a notifier, changing the package means changing screens. Pass entities and plain values up, and nothing else. A service should not show its own client even to the data layer.
 
