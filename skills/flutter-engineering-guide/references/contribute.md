@@ -106,7 +106,7 @@ Issues are public, and you cannot take one back: GitHub emails it to people at o
 
 3. If it stops the draft, write that part new. Do not edit the script, skip it, or spell a name another way to get past it.
 4. Show the person the whole text that the script prints, and ask them to read it for anything about the project.
-5. If they agree, give them the link that the script prints. It opens the filled-in form. **They press Submit. You never do,** by browser, `gh` or API.
+5. If they agree, give them the link that the script prints. It opens the filled-in form. **They press Create. You never do,** by browser, `gh` or API.
 6. Remove the lesson from `lessons.md`.
 
 **What the check finds:** names of the project, its types, members, enum values, keys and hosts, copied lines and texts, and anything that looks like an email, a key, a link, a path, an address or a long number.

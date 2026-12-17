@@ -1,6 +1,6 @@
 # Flutter Engineering Guide
 
-112 rules for building Flutter apps with Riverpod, go_router and layered clean
+113 rules for building Flutter apps with Riverpod, go_router and layered clean
 architecture. Each rule has an id, a reason, and nearly all have good and bad
 samples. People and coding agents read the same text.
 

@@ -6,7 +6,7 @@ license: MIT
 
 # Flutter Engineering Guide
 
-112 rules, each with an id, a reason, and good and bad samples.
+113 rules, each with an id, a reason, and good and bad samples.
 
 ## How to use it
 

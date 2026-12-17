@@ -10,6 +10,18 @@ needs a minor one.
 List each change under Added, Changed, Removed or Adopted (a proposed rule that
 the owner has accepted), and name the rule id.
 
+## Unreleased
+
+### Added
+
+- `ui-name-before-tree` (proposed): name a value before the widget tree when it
+  takes more than one step to work out.
+
+### Changed
+
+- The page and the script for lessons say "press Create", as GitHub's button
+  does.
+
 ## 0.3.0 - 2026-12-17
 
 ### Added
