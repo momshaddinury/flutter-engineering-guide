@@ -15,8 +15,8 @@ import '../src/paths.dart';
 /// presentation outside `core/widgets/text/` — the typography family —
 /// and `core/theme/`, where the scale is defined and the component themes
 /// consume it.
-class TextStyleRule extends AnalysisRule {
-  TextStyleRule()
+final class TextStyleOutsideTypographyRule extends AnalysisRule {
+  TextStyleOutsideTypographyRule()
     : super(
         name: 'text_style_outside_typography',
         description:
@@ -47,10 +47,10 @@ class TextStyleRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final TextStyleRule rule;
+  final TextStyleOutsideTypographyRule rule;
   final RuleContext context;
 
   @override

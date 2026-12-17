@@ -11,8 +11,8 @@ import '../src/paths.dart';
 /// HTTP goes through Retrofit's `RestClient`; calling `Dio` methods
 /// directly bypasses the interceptor pipeline (auth, refresh, error
 /// attachment). Only the network layer itself may touch the transport.
-class DirectDioRule extends AnalysisRule {
-  DirectDioRule()
+final class DirectDioCallRule extends AnalysisRule {
+  DirectDioCallRule()
     : super(
         name: 'direct_dio_call',
         description:
@@ -53,10 +53,10 @@ class DirectDioRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final DirectDioRule rule;
+  final DirectDioCallRule rule;
   final RuleContext context;
 
   @override
@@ -64,7 +64,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     final path = posixPath(context);
     // The network layer owns the transport; everything in it may call Dio.
     if (path.contains('/data/services/network/')) return;
-    if (!DirectDioRule._httpMethods.contains(node.methodName.name)) return;
+    if (!DirectDioCallRule._httpMethods.contains(node.methodName.name)) return;
 
     final targetType = node.realTarget?.staticType;
     if (targetType == null) return;

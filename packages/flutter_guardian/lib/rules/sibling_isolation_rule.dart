@@ -10,7 +10,7 @@ import '../src/paths.dart';
 /// `<marker><x>/` must not import from `<marker><y>/`. Features and
 /// services share this shape; the concrete rules supply the marker and
 /// the diagnostic.
-abstract class SiblingIsolationRule extends AnalysisRule {
+abstract base class SiblingIsolationRule extends AnalysisRule {
   SiblingIsolationRule({
     required super.name,
     required super.description,
@@ -41,7 +41,7 @@ abstract class SiblingIsolationRule extends AnalysisRule {
   }
 }
 
-class SiblingIsolationVisitor extends SimpleAstVisitor<void> {
+final class SiblingIsolationVisitor extends SimpleAstVisitor<void> {
   SiblingIsolationVisitor(this.rule, this.context);
 
   final SiblingIsolationRule rule;
@@ -58,25 +58,10 @@ class SiblingIsolationVisitor extends SimpleAstVisitor<void> {
 
     final imported = uri.startsWith('package:')
         ? rule.siblingOf(uri)
-        : rule.siblingOf(_resolveRelative(path, uri));
+        : rule.siblingOf(resolveRelative(path, uri));
 
     if (imported != null && imported != current) {
       rule.reportAtNode(node);
     }
-  }
-
-  /// Resolves a relative import against the importing file's directory
-  /// without touching the file system.
-  String _resolveRelative(String filePath, String uri) {
-    final segments = filePath.split('/')..removeLast();
-    for (final part in uri.split('/')) {
-      if (part == '..') {
-        if (segments.isNotEmpty) segments.removeLast();
-      } else if (part != '.' && part.isNotEmpty) {
-        segments.add(part);
-      }
-    }
-
-    return segments.join('/');
   }
 }

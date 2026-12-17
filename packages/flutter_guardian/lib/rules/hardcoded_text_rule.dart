@@ -10,7 +10,7 @@ import '../src/paths.dart';
 /// User-facing copy comes from the localization files, never from string
 /// literals in widgets. Flags a string literal as the first positional
 /// argument of `Text` or any `*Text` wrapper (the typography widgets).
-class HardcodedTextRule extends AnalysisRule {
+final class HardcodedTextRule extends AnalysisRule {
   HardcodedTextRule()
     : super(
         name: 'hardcoded_text',
@@ -38,7 +38,7 @@ class HardcodedTextRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
   final HardcodedTextRule rule;

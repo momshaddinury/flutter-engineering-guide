@@ -8,7 +8,7 @@ import 'sibling_isolation_rule.dart';
 /// Riverpod providers. Shared state lives in
 /// `presentation/core/application_state/` (readable by every feature),
 /// and cross-feature reactivity goes through a domain use case.
-class CrossFeatureImportRule extends SiblingIsolationRule {
+final class CrossFeatureImportRule extends SiblingIsolationRule {
   CrossFeatureImportRule()
     : super(
         name: 'cross_feature_import',

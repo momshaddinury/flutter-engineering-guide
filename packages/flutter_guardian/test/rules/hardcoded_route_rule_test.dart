@@ -1,4 +1,4 @@
-import 'package:flutter_guardian/rules/route_literal_rule.dart';
+import 'package:flutter_guardian/rules/hardcoded_route_rule.dart';
 
 import '../support/harness.dart';
 
@@ -22,7 +22,7 @@ class BuildContext {
 void main() {
   ruleTest(
     'flags a literal GoRoute path',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/core/router/router.dart',
     source: "$_goRoute\nfinal route = GoRoute(path: '/login');\n",
     flags: ["path: '/login'"],
@@ -30,7 +30,7 @@ void main() {
 
   ruleTest(
     'flags a literal GoRoute name',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/core/router/router.dart',
     source: "$_goRoute\nfinal route = GoRoute(name: 'login');\n",
     flags: ["name: 'login'"],
@@ -38,7 +38,7 @@ void main() {
 
   ruleTest(
     'accepts a GoRoute path taken from a constant',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/core/router/router.dart',
     source:
         "$_goRoute\nconst login = '/login';\nfinal r = GoRoute(path: login);\n",
@@ -46,7 +46,7 @@ void main() {
 
   ruleTest(
     'flags a literal handed to pushNamed',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source:
         "$_context\nvoid go(BuildContext context) {\n  context.pushNamed('home');\n}\n",
@@ -55,7 +55,7 @@ void main() {
 
   ruleTest(
     "flags the guide's bad sample, a literal path handed to push",
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source:
         "$_context\nvoid f(BuildContext context) {\n  context.push('/registration');\n}\n",
@@ -64,7 +64,7 @@ void main() {
 
   ruleTest(
     'flags a literal path handed to go',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source:
         "$_context\nvoid f(BuildContext context) {\n  context.go('/home');\n}\n",
@@ -73,7 +73,7 @@ void main() {
 
   ruleTest(
     'accepts push on something that is not a route',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source:
         "class Stack {\n  void push(String v) {}\n}\n\nvoid f(Stack s) {\n  s.push('value');\n}\n",
@@ -81,7 +81,7 @@ void main() {
 
   ruleTest(
     'flags an interpolated path handed to push',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/orders/view/orders_page.dart',
     source:
         "$_context\nvoid f(BuildContext context, int id) {\n  context.push('/orders/\$id');\n}\n",
@@ -90,7 +90,7 @@ void main() {
 
   ruleTest(
     'accepts an interpolated string that does not start with a slash',
-    rule: RouteLiteralRule.new,
+    rule: HardcodedRouteRule.new,
     path: 'presentation/features/orders/view/orders_page.dart',
     source:
         "class Stack {\n  void push(String v) {}\n}\n\nvoid f(Stack s, int id) {\n  s.push('\$id');\n}\n",

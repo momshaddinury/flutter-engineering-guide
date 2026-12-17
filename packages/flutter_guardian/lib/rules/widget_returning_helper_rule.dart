@@ -12,8 +12,8 @@ import '../src/paths.dart';
 /// cache and rebuild granularly. UI fragments are extracted to widget
 /// classes (`_PascalCase` part widgets), never to functions or methods
 /// returning `Widget`.
-class WidgetHelperRule extends AnalysisRule {
-  WidgetHelperRule()
+final class WidgetReturningHelperRule extends AnalysisRule {
+  WidgetReturningHelperRule()
     : super(
         name: 'widget_returning_helper',
         description:
@@ -44,10 +44,10 @@ class WidgetHelperRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final WidgetHelperRule rule;
+  final WidgetReturningHelperRule rule;
   final RuleContext context;
 
   bool _inPresentation() =>

@@ -10,8 +10,8 @@ library;
 const guideUrl = 'https://momshaddinury.github.io/flutter-engineering-guide/';
 
 /// One guide rule a lint checks.
-class Checks {
-  const Checks(this.ruleId, {this.partly = false});
+final class GuideRuleCheck {
+  const GuideRuleCheck(this.ruleId, {this.isPartial = false});
 
   /// The rule's id in the guide, such as `nav-route-enum`.
   final String ruleId;
@@ -19,34 +19,42 @@ class Checks {
   /// True when the lint catches only some breaches of the rule, so
   /// review still has to look for the rest. The guide then says
   /// `(partly)` after the lint's name.
-  final bool partly;
+  final bool isPartial;
 }
 
 /// Every lint in the package, by name, with the guide rules it checks.
 ///
 /// An empty list means the lint enforces a convention of the template
 /// that the guide does not state as a rule.
-const guideRules = <String, List<Checks>>{
+const guideRules = <String, List<GuideRuleCheck>>{
   'invalid_layer_import': [
-    Checks('arch-layers', partly: true),
-    Checks('arch-domain-owns-contract', partly: true),
-    Checks('layer-service-types-stay', partly: true),
-    Checks('layer-models-stay-in-data'),
+    GuideRuleCheck('arch-layers', isPartial: true),
+    GuideRuleCheck('arch-domain-owns-contract', isPartial: true),
+    GuideRuleCheck('layer-service-types-stay', isPartial: true),
+    GuideRuleCheck('layer-models-stay-in-data'),
   ],
-  'cross_feature_import': [Checks('arch-no-cross-feature')],
-  'cross_service_import': [Checks('layer-services-apart')],
+  'cross_feature_import': [GuideRuleCheck('arch-no-cross-feature')],
+  'cross_service_import': [GuideRuleCheck('layer-services-apart')],
   'invalid_di_lifetime': [
-    Checks('state-use-case-auto-dispose'),
-    Checks('state-lifetime-follows-owner'),
+    GuideRuleCheck('state-use-case-auto-dispose'),
+    GuideRuleCheck('state-lifetime-follows-owner'),
   ],
-  'invalid_repository_name': [Checks('name-layer-suffix', partly: true)],
-  'invalid_use_case_name': [Checks('name-layer-suffix', partly: true)],
-  'invalid_service_name': [Checks('name-layer-suffix', partly: true)],
-  'hardcoded_route': [Checks('nav-route-enum')],
-  'direct_dio_call': [Checks('arch-wrap-packages', partly: true)],
-  'widget_returning_helper': [Checks('ui-widget-classes')],
-  'hardcoded_design_value': [Checks('ui-tokens', partly: true)],
-  'text_style_outside_typography': [Checks('ui-tokens', partly: true)],
+  'invalid_repository_name': [
+    GuideRuleCheck('name-layer-suffix', isPartial: true),
+  ],
+  'invalid_use_case_name': [
+    GuideRuleCheck('name-layer-suffix', isPartial: true),
+  ],
+  'invalid_service_name': [
+    GuideRuleCheck('name-layer-suffix', isPartial: true),
+  ],
+  'hardcoded_route': [GuideRuleCheck('nav-route-enum')],
+  'direct_dio_call': [GuideRuleCheck('arch-wrap-packages', isPartial: true)],
+  'widget_returning_helper': [GuideRuleCheck('ui-widget-classes')],
+  'hardcoded_design_value': [GuideRuleCheck('ui-tokens', isPartial: true)],
+  'text_style_outside_typography': [
+    GuideRuleCheck('ui-tokens', isPartial: true),
+  ],
   'hardcoded_text': [],
   'svg_outside_svg_icon': [],
 };

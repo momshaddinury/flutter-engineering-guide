@@ -1,4 +1,4 @@
-import 'package:flutter_guardian/rules/text_style_rule.dart';
+import 'package:flutter_guardian/rules/text_style_outside_typography_rule.dart';
 
 import '../support/harness.dart';
 
@@ -13,7 +13,7 @@ String read(BuildContext context) => context.textStyle;
 void main() {
   ruleTest(
     'flags context.textStyle in a screen',
-    rule: TextStyleRule.new,
+    rule: TextStyleOutsideTypographyRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source: _context,
     flags: ['context.textStyle'],
@@ -21,21 +21,21 @@ void main() {
 
   ruleTest(
     'allows the typography widgets to compose styles',
-    rule: TextStyleRule.new,
+    rule: TextStyleOutsideTypographyRule.new,
     path: 'presentation/core/widgets/text/typography.dart',
     source: _context,
   );
 
   ruleTest(
     'allows the theme to compose styles',
-    rule: TextStyleRule.new,
+    rule: TextStyleOutsideTypographyRule.new,
     path: 'presentation/core/theme/text_theme.dart',
     source: _context,
   );
 
   ruleTest(
     'ignores a same-named getter on another receiver',
-    rule: TextStyleRule.new,
+    rule: TextStyleOutsideTypographyRule.new,
     path: 'presentation/features/login/view/login_page.dart',
     source: '''
 class ButtonStyle {

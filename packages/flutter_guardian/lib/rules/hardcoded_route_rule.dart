@@ -11,8 +11,8 @@ import '../src/guide_rules.dart';
 /// string literals handed to `GoRoute(path:/name:)`, to the named
 /// navigation methods, or as a path to the location methods
 /// (`context.go('/login')`) — the drift the enum exists to prevent.
-class RouteLiteralRule extends AnalysisRule {
-  RouteLiteralRule()
+final class HardcodedRouteRule extends AnalysisRule {
+  HardcodedRouteRule()
     : super(
         name: 'hardcoded_route',
         description:
@@ -56,10 +56,10 @@ class RouteLiteralRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule);
 
-  final RouteLiteralRule rule;
+  final HardcodedRouteRule rule;
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
@@ -89,9 +89,13 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitMethodInvocation(MethodInvocation node) {
     final method = node.methodName.name;
-    final named = RouteLiteralRule._navigationMethods.contains(method);
-    final location = RouteLiteralRule._locationMethods.contains(method);
-    if (!named && !location) return;
+    final isNamedMethod = HardcodedRouteRule._navigationMethods.contains(
+      method,
+    );
+    final isLocationMethod = HardcodedRouteRule._locationMethods.contains(
+      method,
+    );
+    if (!isNamedMethod && !isLocationMethod) return;
 
     final arguments = node.argumentList.arguments;
     if (arguments.isEmpty) return;
@@ -99,7 +103,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (first is NamedArgument) return;
     final literal = first.argumentExpression;
     if (literal is! StringLiteral) return;
-    if (location && !_startsWithSlash(literal)) return;
+    if (isLocationMethod && !_startsWithSlash(literal)) return;
 
     rule.reportAtNode(first);
   }

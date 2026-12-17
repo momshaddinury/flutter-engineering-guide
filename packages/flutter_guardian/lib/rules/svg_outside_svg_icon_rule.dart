@@ -17,8 +17,8 @@ import '../src/paths.dart';
 /// the generated assets file. The first keeps rendering in one place; the
 /// second keeps asset paths out of widgets, where a typo becomes a
 /// runtime error instead of a compile error.
-class SvgIconRule extends AnalysisRule {
-  SvgIconRule()
+final class SvgOutsideSvgIconRule extends AnalysisRule {
+  SvgOutsideSvgIconRule()
     : super(
         name: 'svg_outside_svg_icon',
         description:
@@ -52,10 +52,10 @@ class SvgIconRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final SvgIconRule rule;
+  final SvgOutsideSvgIconRule rule;
   final RuleContext context;
 
   String get _path => posixPath(context);
@@ -69,7 +69,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   void visitImportDirective(ImportDirective node) {
     final uri = node.uri.stringValue;
     if (uri == null || !_isFlutterSvg(uri)) return;
-    if (_path.endsWith(SvgIconRule._sanctionedFile)) return;
+    if (_path.endsWith(SvgOutsideSvgIconRule._sanctionedFile)) return;
     // WHY: the generated assets file wraps flutter_svg on SvgIcon's
     // behalf; flagging it would flag every build_runner pass.
     if (_path.contains('/presentation/core/gen/')) return;
@@ -83,7 +83,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
     final path = _path;
     if (!path.contains('/lib/src/presentation/')) return;
-    if (path.endsWith(SvgIconRule._sanctionedFile)) return;
+    if (path.endsWith(SvgOutsideSvgIconRule._sanctionedFile)) return;
     // WHY: the generated assets file is where the real paths live; the
     // rule exists to push widgets toward its typed accessors.
     if (path.contains('/presentation/core/gen/')) return;

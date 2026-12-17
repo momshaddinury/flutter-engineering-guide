@@ -4,16 +4,18 @@ import 'package:analyzer/analysis_rule/analysis_rule.dart';
 
 import 'rules/cross_feature_import_rule.dart';
 import 'rules/cross_service_import_rule.dart';
-import 'rules/di_lifetime_rule.dart';
-import 'rules/di_naming_rule.dart';
-import 'rules/direct_dio_rule.dart';
+import 'rules/direct_dio_call_rule.dart';
 import 'rules/hardcoded_design_value_rule.dart';
+import 'rules/hardcoded_route_rule.dart';
 import 'rules/hardcoded_text_rule.dart';
-import 'rules/layer_import_rule.dart';
-import 'rules/route_literal_rule.dart';
-import 'rules/svg_icon_rule.dart';
-import 'rules/text_style_rule.dart';
-import 'rules/widget_helper_rule.dart';
+import 'rules/invalid_di_lifetime_rule.dart';
+import 'rules/invalid_layer_import_rule.dart';
+import 'rules/invalid_repository_name_rule.dart';
+import 'rules/invalid_service_name_rule.dart';
+import 'rules/invalid_use_case_name_rule.dart';
+import 'rules/svg_outside_svg_icon_rule.dart';
+import 'rules/text_style_outside_typography_rule.dart';
+import 'rules/widget_returning_helper_rule.dart';
 
 /// The entry point the Dart analysis server looks for: a top-level
 /// variable named [plugin].
@@ -22,27 +24,27 @@ final plugin = FlutterGuardianPlugin();
 /// Every lint the plugin registers. The sync test reads this list, so a
 /// lint added here without an entry in `guideRules` fails the build.
 List<AnalysisRule> guardianRules() => [
-  RepositoryNamingRule(),
-  UseCaseNamingRule(),
-  ServiceNamingRule(),
-  LayerImportRule(),
-  DiLifetimeRule(),
-  RouteLiteralRule(),
-  DirectDioRule(),
-  WidgetHelperRule(),
+  InvalidRepositoryNameRule(),
+  InvalidUseCaseNameRule(),
+  InvalidServiceNameRule(),
+  InvalidLayerImportRule(),
+  InvalidDiLifetimeRule(),
+  HardcodedRouteRule(),
+  DirectDioCallRule(),
+  WidgetReturningHelperRule(),
   HardcodedTextRule(),
   HardcodedDesignValueRule(),
   CrossFeatureImportRule(),
   CrossServiceImportRule(),
-  SvgIconRule(),
-  TextStyleRule(),
+  SvgOutsideSvgIconRule(),
+  TextStyleOutsideTypographyRule(),
 ];
 
 /// The lints that check the Flutter Engineering Guide's rules.
 /// Registered as warning rules so they are enabled by default —
 /// `dart analyze` treats warnings as fatal, which is what makes the
 /// rules gate builds without any consumer configuration.
-class FlutterGuardianPlugin extends Plugin {
+final class FlutterGuardianPlugin extends Plugin {
   @override
   String get name => 'flutter_guardian';
 

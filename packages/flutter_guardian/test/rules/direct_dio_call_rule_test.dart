@@ -1,4 +1,4 @@
-import 'package:flutter_guardian/rules/direct_dio_rule.dart';
+import 'package:flutter_guardian/rules/direct_dio_call_rule.dart';
 
 import '../support/harness.dart';
 
@@ -15,7 +15,7 @@ void load(Dio dio) {
 void main() {
   ruleTest(
     'flags a Dio call from a repository',
-    rule: DirectDioRule.new,
+    rule: DirectDioCallRule.new,
     path: 'data/repositories/login_repository_impl.dart',
     source: _source,
     flags: ["dio.get('/profile')"],
@@ -23,14 +23,14 @@ void main() {
 
   ruleTest(
     'allows the network layer to call Dio',
-    rule: DirectDioRule.new,
+    rule: DirectDioCallRule.new,
     path: 'data/services/network/transport/dio_builder.dart',
     source: _source,
   );
 
   ruleTest(
     'ignores a same-named method on another type',
-    rule: DirectDioRule.new,
+    rule: DirectDioCallRule.new,
     path: 'data/repositories/login_repository_impl.dart',
     source: '''
 class Cache {

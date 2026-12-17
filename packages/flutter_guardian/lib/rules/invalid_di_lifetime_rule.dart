@@ -11,8 +11,8 @@ import '../src/paths.dart';
 /// Enforces the DI lifetime table: providers in `di/parts/use_cases.dart`
 /// are auto-disposed (`@riverpod`); providers in the repository, services,
 /// and externals parts are `@Riverpod(keepAlive: true)`.
-class DiLifetimeRule extends AnalysisRule {
-  DiLifetimeRule()
+final class InvalidDiLifetimeRule extends AnalysisRule {
+  InvalidDiLifetimeRule()
     : super(
         name: 'invalid_di_lifetime',
         description:
@@ -50,28 +50,30 @@ class DiLifetimeRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final DiLifetimeRule rule;
+  final InvalidDiLifetimeRule rule;
   final RuleContext context;
 
   void _checkMetadata(NodeList<Annotation> metadata) {
     final path = posixPath(context);
-    final mustKeepAlive = DiLifetimeRule._keepAliveFiles.any(path.endsWith);
-    final mustAutoDispose = path.endsWith('di/parts/use_cases.dart');
-    if (!mustKeepAlive && !mustAutoDispose) return;
+    final shouldKeepAlive = InvalidDiLifetimeRule._keepAliveFiles.any(
+      path.endsWith,
+    );
+    final shouldAutoDispose = path.endsWith('di/parts/use_cases.dart');
+    if (!shouldKeepAlive && !shouldAutoDispose) return;
 
     for (final annotation in metadata) {
       final name = annotation.name.name;
-      if (name == 'riverpod' && mustKeepAlive) {
+      if (name == 'riverpod' && shouldKeepAlive) {
         rule.reportAtNode(annotation);
       }
       if (name == 'Riverpod') {
         final source = annotation.toSource();
-        final keepsAlive = source.contains('keepAlive: true');
-        if (mustAutoDispose && keepsAlive) rule.reportAtNode(annotation);
-        if (mustKeepAlive && !keepsAlive) rule.reportAtNode(annotation);
+        final isKeptAlive = source.contains('keepAlive: true');
+        if (shouldAutoDispose && isKeptAlive) rule.reportAtNode(annotation);
+        if (shouldKeepAlive && !isKeptAlive) rule.reportAtNode(annotation);
       }
     }
   }

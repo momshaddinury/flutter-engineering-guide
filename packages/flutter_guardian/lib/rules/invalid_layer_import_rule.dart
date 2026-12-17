@@ -12,8 +12,8 @@ import '../src/paths.dart';
 /// neither `data/` nor `presentation/` nor Flutter; `presentation/` and
 /// `data/` never import each other. The domain layer is the center;
 /// everything depends on it, never the reverse.
-class LayerImportRule extends AnalysisRule {
-  LayerImportRule()
+final class InvalidLayerImportRule extends AnalysisRule {
+  InvalidLayerImportRule()
     : super(
         name: 'invalid_layer_import',
         description:
@@ -43,10 +43,10 @@ class LayerImportRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
-  final LayerImportRule rule;
+  final InvalidLayerImportRule rule;
   final RuleContext context;
 
   @override
@@ -55,25 +55,32 @@ class _Visitor extends SimpleAstVisitor<void> {
     final uri = node.uri.stringValue;
     if (uri == null) return;
 
-    final bool forbidden;
+    final bool isForbidden;
     if (path.contains('/lib/src/domain/')) {
-      forbidden =
-          _crossesInto(uri, 'data') ||
-          _crossesInto(uri, 'presentation') ||
+      isForbidden =
+          _crossesInto(path, uri, 'data') ||
+          _crossesInto(path, uri, 'presentation') ||
           uri.startsWith('package:flutter/');
     } else if (path.contains('/lib/src/presentation/')) {
-      forbidden = _crossesInto(uri, 'data');
+      isForbidden = _crossesInto(path, uri, 'data');
     } else if (path.contains('/lib/src/data/')) {
-      forbidden = _crossesInto(uri, 'presentation');
+      isForbidden = _crossesInto(path, uri, 'presentation');
     } else {
-      forbidden = false;
+      isForbidden = false;
     }
 
-    if (forbidden) rule.reportAtNode(node);
+    if (isForbidden) rule.reportAtNode(node);
   }
 
-  /// Matches both relative crossings (`../../data/...`) and package-form
-  /// imports of the layer.
-  bool _crossesInto(String uri, String layer) =>
-      uri.contains('/$layer/') || uri.contains('src/$layer/');
+  /// Whether [uri], imported by the file at [path], lands in [layer].
+  ///
+  /// A layer is the folder directly under `lib/src/`, so a relative
+  /// import is resolved first: a folder that is only named `data`, deeper
+  /// in presentation or in another package, is not the data layer.
+  bool _crossesInto(String path, String uri, String layer) {
+    if (uri.startsWith('dart:')) return false;
+    if (uri.startsWith('package:')) return uri.contains('/src/$layer/');
+
+    return resolveRelative(path, uri).contains('/lib/src/$layer/');
+  }
 }

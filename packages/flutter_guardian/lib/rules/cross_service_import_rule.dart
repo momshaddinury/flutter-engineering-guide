@@ -8,7 +8,7 @@ import 'sibling_isolation_rule.dart';
 /// level up — repositories may depend on several services; the services
 /// themselves stay independent so each can be understood, tested, and
 /// replaced alone.
-class CrossServiceImportRule extends SiblingIsolationRule {
+final class CrossServiceImportRule extends SiblingIsolationRule {
   CrossServiceImportRule()
     : super(
         name: 'cross_service_import',

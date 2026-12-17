@@ -13,7 +13,7 @@ import '../src/paths.dart';
 /// literals. Flags `Color`, `EdgeInsets`, and `TextStyle` constructors
 /// carrying a numeric literal argument, everywhere in presentation
 /// except the theme itself — the one place literals are defined.
-class HardcodedDesignValueRule extends AnalysisRule {
+final class HardcodedDesignValueRule extends AnalysisRule {
   HardcodedDesignValueRule()
     : super(
         name: 'hardcoded_design_value',
@@ -46,7 +46,7 @@ class HardcodedDesignValueRule extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
   final HardcodedDesignValueRule rule;

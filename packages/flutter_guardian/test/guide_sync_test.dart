@@ -43,7 +43,7 @@ Map<String, Map<String, bool>> _manifestCitations() {
   final cited = <String, Map<String, bool>>{};
   guideRules.forEach((lint, checks) {
     for (final check in checks) {
-      (cited[check.ruleId] ??= {})[lint] = check.partly;
+      (cited[check.ruleId] ??= {})[lint] = check.isPartial;
     }
   });
 

@@ -11,7 +11,7 @@ import 'package:test/test.dart';
 /// The layout carries meaning. Every rule scopes itself by matching
 /// markers in the path of the file it visits, so a fixture only
 /// exercises a rule when it sits where the real file would.
-class _Harness extends AnalysisRuleTest {
+final class _Harness extends AnalysisRuleTest {
   _Harness(AbstractAnalysisRule rule) {
     this.rule = rule;
   }
@@ -34,7 +34,8 @@ class _Harness extends AnalysisRuleTest {
 ///
 /// [siblings] adds further files under `lib/src/`, for imports that have
 /// to resolve. [packages] names packages whose `lib/<name>.dart` should
-/// exist, for imports written in package form.
+/// exist, for imports written in package form. [packageFiles] adds one
+/// more file to a package, as `name: path under the package`.
 void ruleTest(
   String description, {
   required AbstractAnalysisRule Function() rule,
@@ -43,11 +44,14 @@ void ruleTest(
   List<String> flags = const [],
   Map<String, String> siblings = const {},
   List<String> packages = const [],
+  Map<String, String> packageFiles = const {},
 }) {
   test(description, () async {
     final harness = _Harness(rule());
-    for (final name in packages) {
-      harness.newPackage(name).addFile('lib/$name.dart', '');
+    for (final name in {...packages, ...packageFiles.keys}) {
+      final package = harness.newPackage(name)..addFile('lib/$name.dart', '');
+      final extra = packageFiles[name];
+      if (extra != null) package.addFile(extra, '');
     }
     harness.setUp();
     siblings.forEach(
