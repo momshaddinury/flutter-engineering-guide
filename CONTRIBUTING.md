@@ -29,7 +29,7 @@ If it holds up, the owner commits it in your name. You write no pull request.
    must agree with the rule pages, and this test fails when it does not:
 
    ```sh
-   cd packages/flutter_guardian && dart pub get && dart test
+   cd packages/flutter_guardian && dart pub get --enforce-lockfile && dart test
    ```
 
 6. Open `build/site/index.html` and look at the page you changed.

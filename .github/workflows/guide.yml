@@ -35,7 +35,7 @@ jobs:
       - name: Check flutter_guardian
         working-directory: packages/flutter_guardian
         run: |
-          dart pub get
+          dart pub get --enforce-lockfile
           dart format --output=none --set-exit-if-changed .
           dart analyze --fatal-infos
           dart test
