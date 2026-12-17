@@ -16,10 +16,10 @@ npx skills add momshaddinury/flutter-engineering-guide
 
 **As a skill, with the short rules in `AGENTS.md`.** An agent reads `AGENTS.md`
 at the start of every session, so it knows the rules before it looks anything up.
-Clone this repo, then run the script from the root of your project:
+Run this from the root of your project:
 
 ```sh
-path/to/flutter-engineering-guide/install.sh
+curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/main/install.sh | bash
 ```
 
 Run it again to update. It writes between two marker lines in `AGENTS.md` and
@@ -29,6 +29,21 @@ leaves the rest of the file alone.
 [AGENTS.md](skills/flutter-engineering-guide/assets/AGENTS.md) to the root of
 your project. Claude Code reads it when the project has no `CLAUDE.md`. If it has
 one, add the line `@AGENTS.md` to it.
+
+### Pin a version
+
+The commands above install the latest rules. To stay on one version until you
+choose to move, name its tag:
+
+```sh
+npx skills add momshaddinury/flutter-engineering-guide@v0.1.0
+```
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/v0.1.0/install.sh | bash -s -- . v0.1.0
+```
+
+[CHANGELOG.md](CHANGELOG.md) lists what each version changed.
 
 ## Read it
 
@@ -60,6 +75,9 @@ Then open `build/site/index.html`. The build also writes `llms.txt` and
 `llms-full.txt`, for agents that read the site.
 
 ## Change it
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to question a rule, propose one or fix
+one.
 
 Edit the Markdown in `skills/flutter-engineering-guide/references/`. There is no
 second copy. [AGENTS.md](AGENTS.md) has the format of a rule. The command above

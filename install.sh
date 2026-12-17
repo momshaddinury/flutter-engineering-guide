@@ -3,7 +3,10 @@
 #   - the short rules, in AGENTS.md between two marker lines
 #   - the full guide, as a skill in .agents/skills, linked from .claude/skills
 #
-# Usage: install.sh [project folder]     (default: the current folder)
+# Usage: install.sh [project folder] [version]
+#   project folder: the current folder if you leave it out
+#   version: a tag such as v0.1.0. Left out, the script uses the copy of the guide
+#            next to it, or downloads the latest one.
 # Run it again to update. Text outside the marker lines is never changed.
 set -euo pipefail
 
@@ -21,12 +24,18 @@ fi
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-# Use the copy next to this script, or download one.
+# Use the copy next to this script, unless a version is named or there is none.
+version="${2:-}"
 source="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/skills/$name"
-if [ ! -f "$source/SKILL.md" ]; then
-  curl -fsSL "https://codeload.github.com/$repo/tar.gz/refs/heads/main" |
-    tar -xz -C "$work"
-  source="$work/$name-main/skills/$name"
+if [ -n "$version" ] || [ ! -f "$source/SKILL.md" ]; then
+  if ! curl -fsSL "https://codeload.github.com/$repo/tar.gz/${version:-main}" \
+    -o "$work/guide.tar.gz"; then
+    echo "Could not download ${version:-the latest version} of the guide." >&2
+    exit 1
+  fi
+  mkdir "$work/guide"
+  tar -xzf "$work/guide.tar.gz" -C "$work/guide" --strip-components=1
+  source="$work/guide/skills/$name"
 fi
 
 # 1. The rules, between the markers.

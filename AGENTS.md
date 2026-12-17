@@ -45,6 +45,7 @@ The reason, in a few sentences.
 - Draw samples from a made-up shop app, or link to flutter_template. Never use
   code, names or links from a private project.
 - Write in plain, short sentences.
+- Add a line to `CHANGELOG.md` for each rule you add, change or remove.
 
 ## Before you finish
 
