@@ -168,7 +168,7 @@ abstract class ReceiptManager {
 <a id="name-layer-suffix"></a>
 ### DO end a class with the suffix for its layer.
 
-Status: adopted · Checked by: `flutter_guardian/invalid_repository_name`
+Status: adopted · Checked by: `flutter_guardian/invalid_repository_name` (partly), `flutter_guardian/invalid_use_case_name` (partly), `flutter_guardian/invalid_service_name` (partly)
 
 The suffix tells you the layer, what the class may import, and which file it lives in. It lets an `OrderEntity` and an `OrderModel` sit side by side with no doubt about which came from the server. [The table above](#name-suffix-table) has them all.
 

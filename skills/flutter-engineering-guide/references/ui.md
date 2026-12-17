@@ -28,7 +28,7 @@ Widget _buildHeader(OrderEntity order) { ... }
 <a id="ui-tokens"></a>
 ### DO take each colour, size and text style from the design system.
 
-Status: adopted · Checked by: `flutter_guardian/hardcoded_design_value`, `flutter_guardian/text_style_outside_typography`
+Status: adopted · Checked by: `flutter_guardian/hardcoded_design_value` (partly), `flutter_guardian/text_style_outside_typography` (partly)
 
 When the design changes, you change one token. A value typed into a widget has to be found first, and dark mode will miss it.
 

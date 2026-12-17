@@ -5,7 +5,7 @@ Where code lives, and which way it may call.
 <a id="arch-layers"></a>
 ### DO split by layer first, and by feature only inside presentation.
 
-Status: adopted · Checked by: `flutter_guardian/invalid_layer_import`
+Status: adopted · Checked by: `flutter_guardian/invalid_layer_import` (partly)
 
 A business rule changes when the business changes. A package, an API or a screen changes for other reasons. Keep them in separate places and one change stays in one place. The domain imports nothing outside itself, so you can test a rule with no device, server or widget.
 
@@ -34,7 +34,7 @@ import '../../data/models/order_model.dart';
 <a id="arch-domain-owns-contract"></a>
 ### DO let the domain own the repository interface, and the data layer implement it.
 
-Status: adopted · Checked by: `flutter_guardian/invalid_layer_import`
+Status: adopted · Checked by: `flutter_guardian/invalid_layer_import` (partly)
 
 This is dependency inversion. The use case says what it needs, in its own words, and the data layer meets that need. So the arrow points inward: data imports domain, and domain imports neither data nor Flutter. You can change the API, the database or the package without touching a rule, and test a rule with a fake.
 
@@ -280,7 +280,7 @@ class AuthUseCase {
 <a id="arch-wrap-packages"></a>
 ### PREFER hiding a package behind a service of your own.
 
-Status: proposed · Checked by: `flutter_guardian/direct_dio_call` (Dio only)
+Status: proposed · Checked by: `flutter_guardian/direct_dio_call` (partly: Dio only)
 
 A package has its own release plan and you have yours. Behind a service, swapping it touches one file, and a test can replace it.
 

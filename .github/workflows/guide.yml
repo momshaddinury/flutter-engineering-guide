@@ -30,6 +30,15 @@ jobs:
       - run: dart analyze --fatal-infos tool test skills
       - run: dart test
       - run: dart run tool/guide.dart
+      # The lints ship with the guide. Their tests also check that each
+      # `Checked by` line names a real lint, and that each lint names a real rule.
+      - name: Check flutter_guardian
+        working-directory: packages/flutter_guardian
+        run: |
+          dart pub get
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
       # A private repo on a free plan has no Pages, so the site waits until the
       # repo is public and Pages is set to deploy from GitHub Actions.
       - if: github.ref == 'refs/heads/main' && !github.event.repository.private

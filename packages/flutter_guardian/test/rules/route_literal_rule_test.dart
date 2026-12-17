@@ -1,0 +1,81 @@
+import 'package:flutter_guardian/rules/route_literal_rule.dart';
+
+import '../support/harness.dart';
+
+const _goRoute = '''
+class GoRoute {
+  const GoRoute({this.path, this.name});
+
+  final String? path;
+  final String? name;
+}
+''';
+
+const _context = '''
+class BuildContext {
+  void pushNamed(String name) {}
+  void push(String location) {}
+  void go(String location) {}
+}
+''';
+
+void main() {
+  ruleTest(
+    'flags a literal GoRoute path',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/core/router/router.dart',
+    source: "$_goRoute\nfinal route = GoRoute(path: '/login');\n",
+    flags: ["path: '/login'"],
+  );
+
+  ruleTest(
+    'flags a literal GoRoute name',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/core/router/router.dart',
+    source: "$_goRoute\nfinal route = GoRoute(name: 'login');\n",
+    flags: ["name: 'login'"],
+  );
+
+  ruleTest(
+    'accepts a GoRoute path taken from a constant',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/core/router/router.dart',
+    source:
+        "$_goRoute\nconst login = '/login';\nfinal r = GoRoute(path: login);\n",
+  );
+
+  ruleTest(
+    'flags a literal handed to pushNamed',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/login/view/login_page.dart',
+    source:
+        "$_context\nvoid go(BuildContext context) {\n  context.pushNamed('home');\n}\n",
+    flags: ["'home'"],
+  );
+
+  ruleTest(
+    "flags the guide's bad sample, a literal path handed to push",
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/login/view/login_page.dart',
+    source:
+        "$_context\nvoid f(BuildContext context) {\n  context.push('/registration');\n}\n",
+    flags: ["'/registration'"],
+  );
+
+  ruleTest(
+    'flags a literal path handed to go',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/login/view/login_page.dart',
+    source:
+        "$_context\nvoid f(BuildContext context) {\n  context.go('/home');\n}\n",
+    flags: ["'/home'"],
+  );
+
+  ruleTest(
+    'accepts push on something that is not a route',
+    rule: RouteLiteralRule.new,
+    path: 'presentation/features/login/view/login_page.dart',
+    source:
+        "class Stack {\n  void push(String v) {}\n}\n\nvoid f(Stack s) {\n  s.push('value');\n}\n",
+  );
+}
