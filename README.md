@@ -34,6 +34,18 @@ curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-g
 Run it again to update. It writes between two marker lines in `AGENTS.md` and
 leaves the rest of the file alone.
 
+**As a Claude Code plugin.** In a session, run:
+
+```text
+/plugin install flutter-engineering-guide --marketplace momshaddinury/flutter-engineering-guide
+```
+
+**As a Gemini CLI extension.**
+
+```sh
+gemini extensions install https://github.com/momshaddinury/flutter-engineering-guide
+```
+
 **By hand.** Copy
 [AGENTS.md](skills/flutter-engineering-guide/assets/AGENTS.md) to the root of
 your project. Claude Code reads it when the project has no `CLAUDE.md`. If it has

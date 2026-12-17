@@ -1,0 +1,15 @@
+{
+  "name": "momshaddinury",
+  "description": "Flutter tools for coding agents by Momshad Dinury",
+  "owner": {
+    "name": "Momshad Dinury",
+    "url": "https://github.com/momshaddinury"
+  },
+  "plugins": [
+    {
+      "name": "flutter-engineering-guide",
+      "source": "./",
+      "description": "Rules for building Flutter apps with Riverpod, go_router and layered clean architecture."
+    }
+  ]
+}
