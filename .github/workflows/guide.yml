@@ -26,8 +26,9 @@ jobs:
           fi
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get --enforce-lockfile
-      - run: dart format --output=none --set-exit-if-changed tool
-      - run: dart analyze --fatal-infos tool
+      - run: dart format --output=none --set-exit-if-changed tool test skills
+      - run: dart analyze --fatal-infos tool test skills
+      - run: dart test
       - run: dart run tool/guide.dart
       # A private repo on a free plan has no Pages, so the site waits until the
       # repo is public and Pages is set to deploy from GitHub Actions.

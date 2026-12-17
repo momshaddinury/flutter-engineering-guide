@@ -12,6 +12,12 @@ the owner has accepted), and name the rule id.
 
 ## Unreleased
 
+### Added
+
+- A page on how to contribute a lesson from a project, with an issue form and a
+  script that stops names and data from the project. The skill and the short rules
+  tell an agent to note lessons and to offer to share one at most once a week.
+
 ### Adopted
 
 - `nav-route-enum`: take every route path and name from the `Routes` enum.

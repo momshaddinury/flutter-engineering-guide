@@ -78,6 +78,6 @@ The bad one tells you after the work is done. By then other code is built on the
 
 **No answer is not a yes.** Leave that part undone and say so at the end.
 
-**Write the decision down** in `agent/state/decisions.md`, with the reason and the date, so nobody asks again. If it would settle other cases too, suggest it as a new rule.
+**Write the decision down** in `agent/state/decisions.md`, with the reason and the date, so nobody asks again. If it would settle other cases too, [note it as a lesson](contribute.md#contribute-note).
 
 **When you finish, list** the rules you applied where it was a close call, and anything you left open.

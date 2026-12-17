@@ -54,6 +54,14 @@ concerns and information hiding. Open those only to explain or weigh a choice.
 [flutter_guardian](https://github.com/momshaddinury/flutter_template/tree/template/layered-clean-architecture/packages/flutter_guardian).
 `review` means that no lint does, so check it yourself.
 
+## Contribute what you learn
+
+When a person corrects your work, or a rule fits badly, note it as
+[references/contribute.md](references/contribute.md) says. At most once a week,
+offer the person to contribute a lesson to the guide. Read that page before you
+write anything to share: nothing about the project's business or data may get
+out, and only the person submits.
+
 ## Setting up a project
 
 When the user asks to add these rules to a project, use

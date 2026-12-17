@@ -62,6 +62,7 @@ for the reasons, or go to the page you need:
 | Page | What it covers |
 |---|---|
 | [For agents](skills/flutter-engineering-guide/references/agents.md) | When to follow a rule, and when to stop and ask |
+| [Contribute a lesson](skills/flutter-engineering-guide/references/contribute.md) | How to share what a project taught you, and keep the project out of it |
 | [Architecture](skills/flutter-engineering-guide/references/architecture.md) | Where code lives, and which way it may call |
 | [Layers](skills/flutter-engineering-guide/references/layers.md) | Who may call whom, and what may cross each border |
 | [Composition](skills/flutter-engineering-guide/references/composition.md) | Inheritance, mixins, slots and class modifiers |
@@ -83,6 +84,21 @@ dart run tool/guide.dart
 
 Then open `build/site/index.html`. The build also writes `llms.txt` and
 `llms-full.txt`, for agents that read the site.
+
+## Contribute from your project
+
+You can improve this guide without opening a pull request. When a project
+teaches you something, [fill in an issue](https://github.com/momshaddinury/flutter-engineering-guide/issues/new?template=share-a-lesson.yml).
+If it holds up, the author commits it in your name, which makes you a
+contributor.
+
+Your coding agent can help. With the skill installed, it notes lessons in
+`.flutter-guide/`, a folder that git ignores, and offers to share one at most
+once a week. It writes the lesson new, with a made-up shop example. A script on
+your computer looks for names and data from your project. You read the text and
+submit it yourself. To stop the offers, add the line `Guide lessons: off` to your
+`AGENTS.md`. [Contribute a lesson](skills/flutter-engineering-guide/references/contribute.md)
+has the details, and says what the script cannot catch.
 
 ## Change it
 

@@ -14,7 +14,7 @@ const output = 'build/site';
 
 /// Page order in the index. Add a new page here.
 const groups = {
-  'Start here': ['overview', 'agents'],
+  'Start here': ['overview', 'agents', 'contribute'],
   'Principles': [
     'principles',
     'separation-of-concerns',

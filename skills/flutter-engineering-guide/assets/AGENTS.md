@@ -46,6 +46,16 @@ not a yes: leave that part undone and say so. Write each decision in
 `agent/state/decisions.md`, with the date and reason. When you finish, list the
 close calls you made and what is still open.
 
+## Lessons for the guide
+
+When a person corrects your work, or a rule fits badly, note it in
+`.flutter-guide/lessons.md`, which git must ignore. At the end of a task, at most
+once a week, offer the person to contribute one to the guide as an issue. Follow
+`references/contribute.md` in the skill: write it new with a made-up shop
+example, run its check, and let the person read and submit it. Never submit it
+yourself. Never share the project's names, code, data or business rules. If the
+skill is not installed, or this file says `Guide lessons: off`, do none of this.
+
 ## Commands
 
 ```sh
