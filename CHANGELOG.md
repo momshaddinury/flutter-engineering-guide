@@ -19,6 +19,8 @@ the owner has accepted), and name the rule id.
   git ref and path. One list says which lint checks which rule, and a test fails
   when the list and the `Checked by` lines disagree.
 - Each lint's message ends with a link to its rule.
+- `ui-name-before-tree` (proposed): name a value before the widget tree when it
+  takes more than one step to work out.
 
 ### Changed
 
@@ -28,6 +30,8 @@ the owner has accepted), and name the rule id.
   `arch-layers`, `arch-domain-owns-contract`, `layer-service-types-stay`,
   `name-layer-suffix`, `arch-wrap-packages` and `ui-tokens`.
 - `name-layer-suffix` names all three lints that check it.
+- The page and the script for lessons say "press Create", as GitHub's button
+  does.
 
 ## 0.3.0 - 2026-12-17
 

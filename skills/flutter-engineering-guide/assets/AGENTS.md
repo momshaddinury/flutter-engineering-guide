@@ -341,6 +341,8 @@ describe it, split it first.
   [nav-route-enum] [nav-id-in-path]
 - Do not make app start wait on the network. [nav-start-without-network]
 - Write widget classes, not methods that return widgets. [ui-widget-classes]
+- Name a value before the widget tree when it takes more than one step to work
+  out. A single call can stay in the tree. [ui-name-before-tree]
 - Take colours, sizes and text styles from the design system. No literals.
   [ui-tokens]
 - Design system widgets take values and callbacks, and do not use Riverpod.

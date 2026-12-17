@@ -25,6 +25,47 @@ class _OrderHeader extends StatelessWidget {
 Widget _buildHeader(OrderEntity order) { ... }
 ```
 
+<a id="ui-name-before-tree"></a>
+### DO name a value before the widget tree when it takes more than one step to work out.
+
+Status: proposed · Checked by: `review`
+
+A reader of the tree should see the layout, not stop to work out a value. A name also says what the value is, and the tree stays less deep.
+
+**Good**
+
+```dart
+final summary = [
+  locale.itemCount(count),
+  if (saved > 0) locale.savedAmount(saved),
+].join('\n');
+
+return Column(
+  children: [
+    TitleText(locale.basket),
+    BodyText(summary),
+  ],
+);
+```
+
+**Bad**
+
+```dart
+return Column(
+  children: [
+    TitleText(locale.basket),
+    BodyText(
+      [
+        locale.itemCount(count),
+        if (saved > 0) locale.savedAmount(saved),
+      ].join('\n'),
+    ),
+  ],
+);
+```
+
+**Exceptions:** a single call, such as `locale.itemCount(count)`, can stay in the tree.
+
 <a id="ui-tokens"></a>
 ### DO take each colour, size and text style from the design system.
 

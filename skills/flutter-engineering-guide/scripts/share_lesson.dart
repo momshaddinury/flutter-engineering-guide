@@ -50,7 +50,7 @@ void main(List<String> arguments) {
     ..writeln('The script found nothing from the project in this draft.')
     ..writeln('It cannot judge meaning, so read every word before you share:')
     ..writeln('\n$text\n')
-    ..writeln('To share it, open this link and press Submit:')
+    ..writeln('To share it, open this link and press Create:')
     ..writeln(link);
 }
 
