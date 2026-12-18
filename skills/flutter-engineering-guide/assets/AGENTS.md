@@ -31,8 +31,15 @@ Stop and ask before you:
 - change code outside the task, delete something you did not add, or change a
   public contract
 
-Do not ask when a rule or the code answers it, when it is in
-`agent/state/decisions.md`, or when it is small and easy to undo.
+Do not ask when a rule, the code, the API contract, a document or the design
+answers it, when it is in `agent/state/decisions.md`, or when it is small and
+easy to undo.
+
+State the result of a test, a lint or a build only with who ran it, on which
+commit, and when. Run a single failure once more before you report it.
+
+To review or refactor code that exists, follow the guide's page on reviewing
+an existing app: facts before code, shared code first, one row for every rule.
 
 Ask everything in one message, before you write code if you can. For each:
 
@@ -372,7 +379,7 @@ describe it, split it first.
 | Provider, notifier | Loading, data and error, with a fake repository under the real use case. Set `retry: (_, _) => null` to test a failure. [test-provider-states] |
 | Repository | Mapping and failures, with a fake service [test-repository] |
 | Widget | Only if it has logic of its own [test-widget-logic] |
-| Service | On recorded responses with no personal data, or not at all [test-service-recorded] |
+| Service | On recorded responses with no personal data, each with where and when it was recorded, or not at all [test-service-recorded] |
 | Critical journey | End to end, only a handful [test-few-journeys] |
 
 - Do not add a test to raise a coverage number. [test-coverage]

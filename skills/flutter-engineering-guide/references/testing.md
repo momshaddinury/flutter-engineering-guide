@@ -334,7 +334,7 @@ testWidgets('shows a column with three texts', (tester) async {
 
 Status: adopted · Checked by: `review`
 
-From facts 1 and 4. A thin service has little to get wrong, and a fake server you made up only agrees with you. What can go wrong is that the real server sends something else. So save a real response, take out any personal data and tokens, and check that the service and the mapper can read it. If you cannot get a real one, skip the test.
+From facts 1 and 4. A thin service has little to get wrong, and a fake server you made up only agrees with you. What can go wrong is that the real server sends something else. So save a real response, take out any personal data and tokens, and check that the service and the mapper can read it. Write where and when it was recorded, in the file or in the test that reads it, so that a reader can tell a recording from a sample someone typed. If you cannot get a real one, skip the test.
 
 **Trade-off:** A recording is true on the day you made it. Record it again when the API changes. [Flutter's guide](https://docs.flutter.dev/app-architecture/recommendations) asks for unit tests of every service. This guide does not, because its services hold no logic.
 

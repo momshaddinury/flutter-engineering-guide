@@ -74,6 +74,7 @@ for the reasons, or go to the page you need:
 | Page | What it covers |
 |---|---|
 | [For agents](skills/flutter-engineering-guide/references/agents.md) | When to follow a rule, and when to stop and ask |
+| [Reviewing an existing app](skills/flutter-engineering-guide/references/review.md) | How to review or refactor code that exists: facts first, then every rule |
 | [Contribute a lesson](skills/flutter-engineering-guide/references/contribute.md) | How to share what a project taught you, and keep the project out of it |
 | [Architecture](skills/flutter-engineering-guide/references/architecture.md) | Where code lives, and which way it may call |
 | [Layers](skills/flutter-engineering-guide/references/layers.md) | Who may call whom, and what may cross each border |

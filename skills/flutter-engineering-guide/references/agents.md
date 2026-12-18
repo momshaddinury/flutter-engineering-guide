@@ -32,7 +32,7 @@ A wrong guess costs more than a question. It gets built on, and the next agent c
 
 **A rule answers it.** Follow the rule and cite its id.
 
-**The code answers it.** Search first. A question you could have settled by reading wastes the reader's time.
+**The code, the API contract, a document or the design answers it.** Search and read first. A question you could have settled by reading wastes the reader's time. What you read is a claim to check, but it is often the answer.
 
 **It is small and easy to undo,** such as the name of a private variable. Choose, and carry on.
 
@@ -81,3 +81,23 @@ The bad one tells you after the work is done. By then other code is built on the
 **Write the decision down** in `agent/state/decisions.md`, with the reason and the date, so nobody asks again. If it would settle other cases too, [note it as a lesson](contribute.md#contribute-note).
 
 **When you finish, list** the rules you applied where it was a close call, and anything you left open.
+
+<a id="agent-claims"></a>
+## Say who ran a check, on what, and when
+
+State the result of a test, a lint or a build only with who ran it, on which commit, and when. If you did not run it, say who did. If nobody did, say that it is not checked.
+
+Run a single failure once more before you report it. One test that fails once may be a test that depends on timing. Say which it is.
+
+**Good**
+
+```text
+I ran the full check on 3f9c2e1 at 14:10. One test failed:
+cart_total_test. It passed on a second run, so it may depend on timing.
+```
+
+**Bad**
+
+```text
+The checks fail on main.
+```
