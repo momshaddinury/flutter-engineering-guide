@@ -36,7 +36,7 @@ plugins:
   flutter_guardian:
     git:
       url: https://github.com/momshaddinury/flutter-engineering-guide.git
-      ref: v0.4.0 # the guide version this project follows
+      ref: v0.5.0 # the guide version this project follows
       path: packages/flutter_guardian
 ```
 

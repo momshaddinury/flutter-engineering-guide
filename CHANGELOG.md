@@ -6,7 +6,7 @@ Until 1.0, a new minor version (0.1 to 0.2) may remove a rule or change what it 
 
 List each change under Added, Changed, Removed or Adopted (a proposed rule that the owner has accepted), and name the rule id.
 
-## Unreleased
+## 0.5.0 - 2026-12-18
 
 ### Added
 

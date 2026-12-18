@@ -1,7 +1,7 @@
 {
   "name": "flutter-engineering-guide",
   "displayName": "Flutter Engineering Guide",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Rules for building Flutter apps with Riverpod, go_router and layered clean architecture. Each rule has an id and a reason, and nearly all have good and bad samples.",
   "author": {
     "name": "Momshad Dinury",
