@@ -59,6 +59,43 @@ import '../../domain/entities/order_entity.dart';
 import 'package:my_app/src/domain/entities/order_entity.dart';
 ```
 
+<a id="style-part-generated-only"></a>
+### DON'T use `part` for code you write.
+
+Status: proposed · Checked by: `review`
+
+A part file has no imports of its own, and it shares every private name with the file that owns it. So you cannot read it where it stands: you must open the owner to learn what it depends on, and `_private` no longer means "this file only". The Dart team [does not recommend part files](https://dart.dev/tools/pub/create-packages) and says to create small libraries. Give each class a file with its own imports.
+
+**Good**
+
+```dart
+// order_summary.dart
+import 'order_line_tile.dart';
+
+class OrderSummary extends StatelessWidget { ... }
+
+// order_line_tile.dart
+import 'package:flutter/widgets.dart';
+
+class OrderLineTile extends StatelessWidget { ... }
+```
+
+**Bad**
+
+```dart
+// order_page.dart
+part 'order_line_tile.dart';
+
+// order_line_tile.dart
+part of 'order_page.dart';
+
+class _OrderLineTile extends StatelessWidget { ... }
+```
+
+**Exceptions:** Files that a tool writes, such as `*.g.dart` and `*.freezed.dart`. Generated code must reach private names, and nobody reads it.
+
+**Trade-off:** A widget that was private to one page becomes a class that the whole feature can see. The folder already says whose it is.
+
 <a id="style-private-globals"></a>
 ### AVOID private global variables.
 

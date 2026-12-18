@@ -12,12 +12,14 @@ List each change under Added, Changed, Removed or Adopted (a proposed rule that 
 
 - A page on reviewing an existing app (proposed). It gives the order of a review: the modules from what the user does, the sources to read before the code, shared code before features, one row for every rule, steps that list their files, and a run of the app after each module. It adds no rule ids.
 - For agents: `agent-claims`, state the result of a check with who ran it, on which commit, and when.
+- `style-part-generated-only` (proposed): do not use `part` for code you write. Keep it for generated files.
 
 ### Changed
 
 - SKILL.md: a review or a refactor of code that exists needs every page, and starts with the new page.
 - For agents: do not ask when the API contract, a document or the design answers it.
 - `test-service-recorded`: a recording says where and when it was recorded.
+- `test-widget-logic`: do not check a widget's position or size unless the layout is the promise.
 
 ## 0.4.0 - 2026-12-17
 

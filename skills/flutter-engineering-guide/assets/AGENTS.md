@@ -378,7 +378,7 @@ describe it, split it first.
 | Use case | Unit, with fake repositories |
 | Provider, notifier | Loading, data and error, with a fake repository under the real use case. Set `retry: (_, _) => null` to test a failure. [test-provider-states] |
 | Repository | Mapping and failures, with a fake service [test-repository] |
-| Widget | Only if it has logic of its own [test-widget-logic] |
+| Widget | Only if it has logic of its own. Do not check a position or a size unless the layout is the promise. [test-widget-logic] |
 | Service | On recorded responses with no personal data, each with where and when it was recorded, or not at all [test-service-recorded] |
 | Critical journey | End to end, only a handful [test-few-journeys] |
 
@@ -389,6 +389,8 @@ describe it, split it first.
 - Comment only on what the code cannot say: `// WHY: ...`. No history.
   [style-comment-why]
 - Use relative imports inside `src`. [style-relative-imports]
+- Use `part` only for generated files. Give each class you write a file with
+  its own imports. [style-part-generated-only]
 - Delete code your change leaves unused. [style-delete-unused]
 - One purpose per commit and PR. [flow-small-prs]
 - Do not commit `*.g.dart` or `*.freezed.dart`. [flow-generated-out-of-git]

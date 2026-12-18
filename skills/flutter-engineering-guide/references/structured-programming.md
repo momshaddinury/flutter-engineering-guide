@@ -62,6 +62,7 @@ Future<void> call(OrderEntity order, {Function? onDone, Function? onError}) asyn
 - [DO return a `Result` from every repository call that can fail.](errors.md#err-return-result)
 - [DON'T make a call depend on an earlier call that the reader cannot see.](#read-no-hidden-order)
 - [DON'T write data in a provider's `build`.](state.md#state-no-write-in-build)
+- [DON'T use `part` for code you write.](style.md#style-part-generated-only)
 
 <a id="structure-limit"></a>
 ## Where it stops

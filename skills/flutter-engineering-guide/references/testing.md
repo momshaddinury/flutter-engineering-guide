@@ -303,6 +303,8 @@ Status: adopted · Checked by: `review`
 
 From facts 5 and 7. A widget that only draws its state has no decision to get wrong, and a test of it repeats the layout. Test the ones that decide something: a form that checks input, a stepper with a limit, a list that loads more.
 
+The same goes for a check of where a widget sits or how big it is. Ask whether the number is a promise to the user or a copy of the code. A copy breaks on every layout change and catches no bug.
+
 **Good**
 
 ```dart
@@ -327,7 +329,15 @@ testWidgets('shows a column with three texts', (tester) async {
   await tester.pumpWidget(const OrderSummary(order: order));
   expect(find.byType(Text), findsNWidgets(3));
 });
+
+// Repeats the padding from the widget. It fails when the design moves.
+testWidgets('puts the total 16 below the lines', (tester) async {
+  await tester.pumpWidget(const OrderSummary(order: order));
+  expect(tester.getTopLeft(find.text('Total')).dy, 216);
+});
 ```
+
+**Exceptions:** Check a size or a position when the layout is the promise: a design system widget with a fixed size, a breakpoint, or a button that must stay large enough to tap.
 
 <a id="test-service-recorded"></a>
 ### PREFER testing a service on recorded responses, or not at all.
