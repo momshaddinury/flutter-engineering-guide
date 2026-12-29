@@ -46,7 +46,7 @@ What follows from it:
 - [DO keep models and entities as separate classes, with a mapper between.](data.md#data-separate-models)
 - [PREFER passing a class its parts over extending one.](composition.md#comp-pass-parts)
 - [DO split a repository by the data it owns, not by its size.](composition.md#comp-split-by-data)
-- [DO keep logic out of services.](testing.md#test-thin-services)
+- [DO keep business logic out of services.](testing.md#test-thin-services)
 - [PREFER a slot over a flag when the content differs.](composition.md#comp-slots)
 - [PREFER design system widgets that know nothing of Riverpod.](ui.md#ui-plain-design-system)
 

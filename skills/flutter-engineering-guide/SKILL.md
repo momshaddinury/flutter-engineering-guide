@@ -16,7 +16,8 @@ license: MIT
    that too. Where it differs from this guide, the project wins.
 3. Open only the pages your task needs, from the table below. A review or a
    refactor of code that exists needs every page: start with
-   [references/review.md](references/review.md).
+   [references/review.md](references/review.md). For one pull request, start
+   at its part on reviewing one change.
 4. Cite the rule id when you follow a rule that a reader may question, and in
    each review comment.
 
@@ -30,7 +31,8 @@ grep -rn -A 40 'id="arch-one-path"' references/
 
 | You are | Read |
 |---|---|
-| Reviewing or refactoring code that exists | [review.md](references/review.md), then every page |
+| Reviewing a pull request | [Reviewing one change](references/review.md#review-change), then every page |
+| Reviewing or refactoring an app that exists | [review.md](references/review.md), then every page |
 | Deciding where code goes, or adding a use case | [architecture.md](references/architecture.md) |
 | Calling one class from another, returning data from a provider, or sharing data between screens | [layers.md](references/layers.md) |
 | Adding an entity, a model or a mapper | [data.md](references/data.md) |

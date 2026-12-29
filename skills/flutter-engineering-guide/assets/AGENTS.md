@@ -369,7 +369,7 @@ describe it, split it first.
   fake that keeps state, not a mock with `verify`. [test-fakes]
 - Pass in the clock, new ids and random numbers. Never call `DateTime.now()` in a
   rule. [test-seams]
-- Keep logic out of services. [test-thin-services]
+- Keep business logic out of services. What the device, the package or the server does belongs with the service. [test-thin-services]
 - Use the cheapest test that can catch the bug: [test-cheapest]
 
 | You changed | Test |

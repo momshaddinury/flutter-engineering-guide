@@ -6,6 +6,14 @@ Until 1.0, a new minor version (0.1 to 0.2) may remove a rule or change what it 
 
 List each change under Added, Changed, Removed or Adopted (a proposed rule that the owner has accepted), and name the rule id.
 
+## Unreleased
+
+### Changed
+
+- Reviewing an existing app: a new part on reviewing one change, `review-change` (proposed). It gives five facts about what a pull request review is for, and eight steps that follow from them: read what was asked before the diff, name the source and the reader of each new branch, try the cases the tests do not, ask what can be deleted, check each rule by its reason, give each finding a fix and say who decides it, step back and name an earlier decision that forces the change into a bad shape, and open the report with the plain picture. It adds no rule ids.
+- SKILL.md: a review of one pull request starts at that part.
+- `test-thin-services`: the title now says business logic. The rule places logic by asking what would have to change for the code to change, so what the device, the package or the server does stays with the service.
+
 ## 0.5.0 - 2026-12-18
 
 ### Added

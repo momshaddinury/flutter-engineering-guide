@@ -127,11 +127,13 @@ if (!order.canBeReturned(at: DateTime.now())) ...
 **Exceptions:** A value that no rule reads, such as the time on a log line.
 
 <a id="test-thin-services"></a>
-### DO keep logic out of services.
+### DO keep business logic out of services.
 
 Status: adopted · Checked by: `review`
 
-From fact 4. A service touches the real network, device or package, so it is the part a test can control least. Keep it thin: pass the call on and hand back what came. Put each decision in the repository, the mapper or the use case, where a test can reach it.
+From fact 4. A service touches the real network, device or package, so it is the part a test can control least. Keep it thin: it knows the outside thing it wraps, and nothing about the business.
+
+To place a piece of logic, ask what would have to change for this code to change. If the answer is the server, the device or the package, it belongs with the service. If the answer is how the app reads or uses what came back, put it in the repository, the mapper or the use case, where a test can reach it.
 
 **Good**
 
@@ -149,7 +151,7 @@ Future<List<OrderModel>> getOrders() async {
 }
 ```
 
-**Exceptions:** Logic about the connection itself, such as renewing a token or trying again. Give it a class of its own that takes the client, and test that class.
+**Trade-off:** Logic about the outside thing is still logic, and still needs a test. When it is more than passing a call on, such as renewing a token, trying again, or reading what the device reports, give it a class of its own that takes what it depends on, and test that class.
 
 **See it in flutter_template:** [`TokenManager` and its tests](https://github.com/momshaddinury/flutter_template/blob/81c818860cd3744fd1d81de941c3e87e855b9d10/test/data/services/network/auth/token_manager_test.dart)
 
