@@ -40,6 +40,10 @@ leaves the rest of the file alone.
 /plugin install flutter-engineering-guide --marketplace momshaddinury/flutter-engineering-guide
 ```
 
+The plugin adds two commands: `/flutter-engineering-guide:pr-review` for one pull
+request, and `/flutter-engineering-guide:codebase-review` for an app that exists.
+Each one opens its part of the review page.
+
 **As a Gemini CLI extension.**
 
 ```sh

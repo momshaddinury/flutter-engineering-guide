@@ -8,6 +8,10 @@ List each change under Added, Changed, Removed or Adopted (a proposed rule that 
 
 ## Unreleased
 
+### Added
+
+- Two commands for the Claude Code plugin, `pr-review` and `codebase-review`. Each is a pointer to its part of the review page and holds no method of its own.
+
 ### Changed
 
 - Reviewing an existing app: a new part on reviewing one change, `review-change` (proposed). It gives five facts about what a pull request review is for, and eight steps that follow from them: read what was asked before the diff, name the source and the reader of each new branch, try the cases the tests do not, ask what can be deleted, check each rule by its reason, give each finding a fix and say who decides it, step back and name an earlier decision that forces the change into a bad shape, and open the report with the plain picture. It adds no rule ids.
