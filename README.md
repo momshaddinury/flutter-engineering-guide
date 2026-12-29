@@ -61,11 +61,11 @@ The commands above install the latest rules. To stay on one version until you
 choose to move, name its tag:
 
 ```sh
-npx skills add momshaddinury/flutter-engineering-guide@v0.5.0
+npx skills add momshaddinury/flutter-engineering-guide@v0.5.1
 ```
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/v0.5.0/install.sh | bash -s -- . v0.5.0
+curl -fsSL https://raw.githubusercontent.com/momshaddinury/flutter-engineering-guide/v0.5.1/install.sh | bash -s -- . v0.5.1
 ```
 
 [CHANGELOG.md](CHANGELOG.md) lists what each version changed.
